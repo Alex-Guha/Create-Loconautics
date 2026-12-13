@@ -460,25 +460,8 @@ public class HoseScenes {
                 .pointAt(util.vector().topOf(CONNECTOR));
         scene.idle(70);
 
-        scene.world().showSection(util.select().position(WINCH_MOUNT), Direction.DOWN);
-        scene.idle(5);
-        hosed(scene, WINCH);
-        scene.world().showSection(util.select().position(WINCH), Direction.DOWN);
-        scene.idle(5);
-        scene.world().showSection(util.select().position(PUMP), Direction.DOWN);
-        scene.idle(5);
-        scene.world().showSection(util.select().position(SOURCE), Direction.DOWN);
-        scene.world().modifyBlockEntity(SOURCE, FluidTankBlockEntity.class, be -> be.getTankInventory()
-                .fill(new FluidStack(Fluids.WATER, 24000), FluidAction.EXECUTE));
-        scene.idle(10);
-        scene.overlay().showControls(util.vector().topOf(WINCH), Pointing.DOWN, 30)
-                .rightClick()
-                .withItem(hoseItem());
-        scene.idle(25);
-        scene.overlay().showControls(util.vector().topOf(CONNECTOR), Pointing.DOWN, 30)
-                .rightClick()
-                .withItem(hoseItem());
-        scene.idle(25);
+        showPumpLine(scene, util);
+        clickHoseEnds(scene, util, CONNECTOR);
         hose(scene, WINCH, END_DOCKED, 0.0f);
         HosePreviewStrands.attach(scene, CONNECTOR);
         scene.overlay().showText(60)
@@ -539,25 +522,8 @@ public class HoseScenes {
                 .pointAt(util.vector().topOf(RELAY));
         scene.idle(70);
 
-        scene.world().showSection(util.select().position(WINCH_MOUNT), Direction.DOWN);
-        scene.idle(5);
-        hosed(scene, WINCH);
-        scene.world().showSection(util.select().position(WINCH), Direction.DOWN);
-        scene.idle(5);
-        scene.world().showSection(util.select().position(PUMP), Direction.DOWN);
-        scene.idle(5);
-        scene.world().showSection(util.select().position(SOURCE), Direction.DOWN);
-        scene.world().modifyBlockEntity(SOURCE, FluidTankBlockEntity.class, be -> be.getTankInventory()
-                .fill(new FluidStack(Fluids.WATER, 24000), FluidAction.EXECUTE));
-        scene.idle(10);
-        scene.overlay().showControls(util.vector().topOf(WINCH), Pointing.DOWN, 30)
-                .rightClick()
-                .withItem(hoseItem());
-        scene.idle(25);
-        scene.overlay().showControls(util.vector().topOf(RELAY), Pointing.DOWN, 30)
-                .rightClick()
-                .withItem(hoseItem());
-        scene.idle(25);
+        showPumpLine(scene, util);
+        clickHoseEnds(scene, util, RELAY);
         hose(scene, WINCH, END_RELAY, 0.0f);
         HosePreviewStrands.attach(scene, RELAY);
         scene.overlay().showText(60)
@@ -701,17 +667,7 @@ public class HoseScenes {
         scene.world().showSection(util.select().position(TOWER_TANK), Direction.DOWN);
         scene.idle(5);
         scene.world().showSection(util.select().position(CONNECTOR), Direction.DOWN);
-        scene.world().showSection(util.select().position(WINCH_MOUNT), Direction.DOWN);
-        scene.idle(5);
-        hosed(scene, WINCH);
-        scene.world().showSection(util.select().position(WINCH), Direction.DOWN);
-        scene.idle(5);
-        scene.world().showSection(util.select().position(PUMP), Direction.DOWN);
-        scene.idle(5);
-        scene.world().showSection(util.select().position(SOURCE), Direction.DOWN);
-        scene.world().modifyBlockEntity(SOURCE, FluidTankBlockEntity.class, be -> be.getTankInventory()
-                .fill(new FluidStack(Fluids.WATER, 24000), FluidAction.EXECUTE));
-        scene.idle(10);
+        showPumpLine(scene, util);
         hose(scene, WINCH, END_DOCKED, 0.0f);
         HosePreviewStrands.attach(scene, CONNECTOR);
         scene.world().showSection(util.select().position(PUMP_COG), Direction.DOWN);
@@ -1003,6 +959,31 @@ public class HoseScenes {
         tag.putBoolean("HasStrand", true);
         scene.world().modifyBlockEntity(winch, HoseWinchBlockEntity.class,
                 be -> be.readClient(tag, be.getLevel().registryAccess()));
+    }
+
+    private static void showPumpLine(CreateSceneBuilder scene, SceneBuildingUtil util) {
+        scene.world().showSection(util.select().position(WINCH_MOUNT), Direction.DOWN);
+        scene.idle(5);
+        hosed(scene, WINCH);
+        scene.world().showSection(util.select().position(WINCH), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(PUMP), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(SOURCE), Direction.DOWN);
+        scene.world().modifyBlockEntity(SOURCE, FluidTankBlockEntity.class, be -> be.getTankInventory()
+                .fill(new FluidStack(Fluids.WATER, 24000), FluidAction.EXECUTE));
+        scene.idle(10);
+    }
+
+    private static void clickHoseEnds(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos end) {
+        scene.overlay().showControls(util.vector().topOf(WINCH), Pointing.DOWN, 30)
+                .rightClick()
+                .withItem(hoseItem());
+        scene.idle(25);
+        scene.overlay().showControls(util.vector().topOf(end), Pointing.DOWN, 30)
+                .rightClick()
+                .withItem(hoseItem());
+        scene.idle(25);
     }
 
     private static ItemStack hoseItem() {
