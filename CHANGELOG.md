@@ -39,6 +39,7 @@
 - Knuckles stay apart after you wrench them uncoupled.
 - Derailed knuckle pairs no longer keep coupling and breaking.
 - Knuckles let go of cars destroyed while theirs was unloaded.
+- Turned or mirrored schematics keep the Transmission signal sides.
 
 ### Added
 - Small engines take fuel through the nozzle face, the same as the bottom.

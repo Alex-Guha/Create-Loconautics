@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.content.transmission;
 
+import com.lycoris.loconautics.content.frequency.FrequencyBindUtil;
 import com.lycoris.loconautics.registry.LoconauticsRegistries;
 import com.simibubi.create.content.kinetics.RotationPropagator;
 import com.simibubi.create.content.kinetics.base.AbstractEncasedShaftBlock;
@@ -8,13 +9,17 @@ import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -27,6 +32,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.function.UnaryOperator;
 
 public class TransmissionBlock extends AbstractEncasedShaftBlock
         implements IBE<TransmissionBlockEntity> {
@@ -73,19 +79,19 @@ public class TransmissionBlock extends AbstractEncasedShaftBlock
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
-                            net.minecraft.world.entity.LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+                            LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (level.isClientSide
-                || !com.lycoris.loconautics.content.frequency.FrequencyBindUtil.isBound(stack)
+                || !FrequencyBindUtil.isBound(stack)
                 || !(level.getBlockEntity(pos) instanceof TransmissionBlockEntity be)) {
             return;
         }
         var reg = level.registryAccess();
-        net.minecraft.world.item.ItemStack[] speed =
-                com.lycoris.loconautics.content.frequency.FrequencyBindUtil.read(stack, reg, "Speed");
+        ItemStack[] speed =
+                FrequencyBindUtil.read(stack, reg, "Speed");
         if (speed != null) be.setSpeedFrequency(speed[0], speed[1]);
-        net.minecraft.world.item.ItemStack[] dir =
-                com.lycoris.loconautics.content.frequency.FrequencyBindUtil.read(stack, reg, "Direction");
+        ItemStack[] dir =
+                FrequencyBindUtil.read(stack, reg, "Direction");
         if (dir != null) be.setDirectionFrequency(dir[0], dir[1]);
     }
 
@@ -199,6 +205,27 @@ public class TransmissionBlock extends AbstractEncasedShaftBlock
             return state.cycle(PLUS_SIDE);
         }
         return super.getRotatedBlockState(state, targetedFace).setValue(PLUS_SIDE, false);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return turnSides(state, super.rotate(state, rotation), rotation::rotate);
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return turnSides(state, state, mirror::mirror);
+    }
+
+    private static BlockState turnSides(BlockState from, BlockState to, UnaryOperator<Direction> turn) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            to = to.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(turn.apply(side)),
+                    from.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side)));
+        }
+        Direction plusFace = turn.apply(getPlusFace(from));
+        Direction turnedFace = getPlusFace(to.getValue(BlockStateProperties.AXIS), true);
+        if (plusFace.getAxis() != turnedFace.getAxis()) return to;
+        return to.setValue(PLUS_SIDE, plusFace == turnedFace);
     }
 
     public void detachKinetics(Level worldIn, BlockPos pos) {
