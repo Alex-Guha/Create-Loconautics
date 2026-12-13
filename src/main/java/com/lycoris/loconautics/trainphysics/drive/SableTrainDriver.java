@@ -68,6 +68,7 @@ import com.lycoris.loconautics.trainphysics.spawn.RerailBalance;
 import com.lycoris.loconautics.trainphysics.spawn.SubLevelMergeWatcher;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -100,6 +101,9 @@ public final class SableTrainDriver {
 
     static final double MAX_BOGEY_VISUAL_OFFSET = 1.5;
     static final double DRIVE_K = 6.0;
+
+    private static final double DERAILED_TURN_RATE = 0.3;
+    private static final double DERAILED_TURN_ACCEL = 1.0;
     static final double MAX_SUBSTEP_SLIDE = 2.0;
 
     static final Set<UUID> DEAD_END = new HashSet<>();
@@ -124,6 +128,7 @@ public final class SableTrainDriver {
                     ExternalForceDerail.dampRelease(sub, train);
                     if (!RerailApproach.holdApproach(pipeline, sub, train)) {
                         applyDerailedGroundDrive(sub, car, train, timeStep);
+                        applyDerailedTurn(sub, car, timeStep);
                         TrainKnockback.applyPendingKnockback(pipeline, sub, train);
                     }
                 }
@@ -674,6 +679,29 @@ public final class SableTrainDriver {
         ForceTrace.impulse(sub, ForceSource.DERAILED_DRIVE, worldImpulse,
                 new Vector3d(sub.logicalPose().position()),
                 "wheels on the ground, slip=" + f(slip) + " target=" + f(vTarget) + " accel=" + f(accel));
+    }
+
+    static void applyDerailedTurn(ServerSubLevel sub, Car car, double dt) {
+        TrainDriveSource axle = TrainPropulsion.driveSourceIn(sub);
+        int steer = axle == null ? 0 : axle.getSteerInput();
+        if (steer == 0 || !anyBogeyGrounded(sub.getLevel(), sub, car)) {
+            return;
+        }
+        RigidBodyHandle handle = RigidBodyHandle.of(sub);
+        MassData md = sub.getMassTracker();
+        if (handle == null || md == null || md.isInvalid()) {
+            return;
+        }
+        double yawRate = handle.getAngularVelocity(new Vector3d()).y;
+        // a positive yaw about up turns left, and left steer is negative
+        double accel = Mth.clamp(DRIVE_K * (-steer * DERAILED_TURN_RATE - yawRate),
+                -DERAILED_TURN_ACCEL, DERAILED_TURN_ACCEL);
+        Vector3d axis = new Quaterniond(sub.logicalPose().orientation()).conjugate()
+                .transform(new Vector3d(0.0, 1.0, 0.0));
+        double inertia = axis.dot(md.getInertiaTensor().transform(axis, new Vector3d()));
+        ForceTotal forces = new ForceTotal();
+        forces.applyAngularImpulse(axis.mul(inertia * accel * dt, new Vector3d()));
+        handle.applyForcesAndReset(forces);
     }
 
     static boolean anyBogeyGrounded(ServerLevel world, ServerSubLevel sub, Car car) {

@@ -63,6 +63,7 @@
 - Boiler bogeys can have a longer chassis.
 - Boiler bogeys take up to six wheel pairs.
 - Train wheels fit the wheel mount from Offroad.
+- Steering turns a derailed train slowly on the ground.
 
 ### Changed
 - Trains pop through nether portals whole as soon as they touch one.
