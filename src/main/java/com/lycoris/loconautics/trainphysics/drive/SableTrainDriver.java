@@ -663,6 +663,10 @@ public final class SableTrainDriver {
         double vTarget = wheelDrive * slip * 20.0;
         Vector3d vel = handle.getLinearVelocity(new Vector3d());
         double vCurrent = vel.dot(forward);
+        // wheels never hold back a car that already slides faster the way they turn
+        if (vCurrent * Math.signum(vTarget) >= Math.abs(vTarget)) {
+            return;
+        }
 
         MassData md = sub.getMassTracker();
         double locoMass = (md != null && !md.isInvalid()) ? md.getMass() : 1.0;
