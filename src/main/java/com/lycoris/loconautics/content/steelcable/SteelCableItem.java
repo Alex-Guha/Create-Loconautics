@@ -7,6 +7,7 @@ import com.lycoris.loconautics.content.steelcable.rope.SteelCableRopeManager;
 import com.lycoris.loconautics.registry.LoconauticsRegistries;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import dev.ryanhcode.sable.Sable;
+import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
@@ -14,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -54,6 +56,21 @@ public class SteelCableItem extends Item {
     public static SteelCableHolder getHolder(Level level, BlockPos pos) {
         BlockEntity be = level.getBlockEntity(pos);
         return be instanceof SteelCableHolder holder ? holder : null;
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        BlockPos first = stack.get(firstConnection());
+        if (first != null && !level.isClientSide && getHolder(level, first) == null && canTellGone(level, first)) {
+            stack.remove(firstConnection());
+        }
+    }
+
+    // an unloaded world block may still be there, a plot position with no body left never comes back as that block
+    private static boolean canTellGone(Level level, BlockPos pos) {
+        SubLevelContainer container = SubLevelContainer.getContainer(level);
+        return level.isLoaded(pos)
+                || container != null && container.inBounds(pos) && Sable.HELPER.getContaining(level, pos) == null;
     }
 
     @Override
