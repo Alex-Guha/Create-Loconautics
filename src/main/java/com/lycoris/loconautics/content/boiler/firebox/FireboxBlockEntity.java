@@ -228,6 +228,7 @@ public class FireboxBlockEntity extends BlockEntity implements IHaveGoggleInform
     private boolean dispBogeys;
     @Nullable private String dispStep;
     @Nullable private String dispOptionalStep;
+    private String dispBogeyStep = "";
 
     private float steamPressure;
     private boolean lastBurning;
@@ -482,13 +483,36 @@ public class FireboxBlockEntity extends BlockEntity implements IHaveGoggleInform
         if (structure == null) return missingKey == null ? "add_boiler_body" : missingKey;
         if (structure.boilerPositions().isEmpty()) return "add_boiler_body";
         if (!structure.hasWaterInlet()) return "add_water_inlet";
-        if (!structure.hasTakeoff() && bogeyDemands.isEmpty()) return "add_output";
+        if (!structure.hasTakeoff() && bogeyDemands.isEmpty() && attachedBogeys().isEmpty()) return "add_output";
         if (!structure.hasStack()) return "add_smokestack";
         BoilerWaterSource injector = water();
         if (injector == null || injector.getWaterAmount() <= 0) return "add_water";
         if (burnTimeRemaining <= 0f && firstFuelSlot() < 0) return "add_fuel";
         if (!ignited) return "light_fire";
         return null;
+    }
+
+    private List<BoilerBogeyBlockEntity> attachedBogeys() {
+        List<BlockPos> above = new ArrayList<>();
+        if (structure == null) {
+            above.add(worldPosition);
+        } else {
+            above.addAll(structure.fireboxPositions());
+            above.addAll(structure.boilerPositions());
+        }
+        List<BoilerBogeyBlockEntity> bogeys = new ArrayList<>();
+        for (BlockPos pos : above) {
+            if (level.getBlockEntity(pos.below()) instanceof BoilerBogeyBlockEntity bogey) bogeys.add(bogey);
+        }
+        return bogeys;
+    }
+
+    private String computeBogeyStep() {
+        for (BoilerBogeyBlockEntity bogey : attachedBogeys()) {
+            String step = bogey.nextStepKey();
+            if (step != null) return step;
+        }
+        return "";
     }
 
     @Nullable
@@ -1109,6 +1133,7 @@ public class FireboxBlockEntity extends BlockEntity implements IHaveGoggleInform
         dispWasteGas = wasteGas;
         dispStep = computeNextStep();
         dispOptionalStep = computeOptionalStep();
+        dispBogeyStep = computeBogeyStep();
         dispRemainingSeconds = remainingSeconds();
         dispTemperatureJitter = rollTemperatureJitter();
         float burstPressure = (float) (double) LoconauticsConfig.BURST_PRESSURE.get();
@@ -1699,11 +1724,17 @@ public class FireboxBlockEntity extends BlockEntity implements IHaveGoggleInform
 
     private void addNextStep(List<Component> tooltip) {
         String step = nextStepKey();
-        if (step == null) return;
+        if (step == null && dispBogeyStep.isEmpty()) return;
         LoconauticsLang.translate("gui.goggles.boiler_next_step")
                 .style(ChatFormatting.GRAY).forGoggles(tooltip);
-        LoconauticsLang.translate("gui.goggles.boiler_step_" + step)
-                .style(ChatFormatting.YELLOW).forGoggles(tooltip, 1);
+        if (step != null) {
+            LoconauticsLang.translate("gui.goggles.boiler_step_" + step)
+                    .style(ChatFormatting.YELLOW).forGoggles(tooltip, 1);
+        }
+        if (!dispBogeyStep.isEmpty()) {
+            LoconauticsLang.translate("gui.goggles.bogey_step_" + dispBogeyStep)
+                    .style(ChatFormatting.YELLOW).forGoggles(tooltip, 1);
+        }
     }
 
     private void addOptionalStep(List<Component> tooltip) {
@@ -1888,6 +1919,7 @@ public class FireboxBlockEntity extends BlockEntity implements IHaveGoggleInform
         tag.putBoolean("DispInSubLevel", inSubLevel);
         tag.putString("DispStep", dispStep == null ? "" : dispStep);
         tag.putString("DispOptionalStep", dispOptionalStep == null ? "" : dispOptionalStep);
+        tag.putString("DispBogeyStep", dispBogeyStep);
         tag.putBoolean("DoorsOpen", manualDoorsOpen);
         if (controllerPos != null) tag.putLong("Controller", controllerPos.asLong());
         ListTag barrels = new ListTag();
@@ -1955,6 +1987,7 @@ public class FireboxBlockEntity extends BlockEntity implements IHaveGoggleInform
         inSubLevel = tag.getBoolean("DispInSubLevel");
         dispStep = tag.getString("DispStep");
         dispOptionalStep = tag.getString("DispOptionalStep");
+        dispBogeyStep = tag.getString("DispBogeyStep");
         manualDoorsOpen = tag.getBoolean("DoorsOpen");
         trackedBarrels.clear();
         ListTag barrels = tag.getList("TrackedBarrels", Tag.TAG_COMPOUND);

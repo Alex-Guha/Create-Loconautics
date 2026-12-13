@@ -77,6 +77,7 @@
 - Panel parts only bind within redstone link range and in the same dimension.
 - Folded creative tab slots open as a bubble menu.
 - Boiler bogey tops are gray now.
+- Boiler goggles tell you to fill the Boiler Bogey frequencies.
 
 ### Removed
 - Hullsteel sockets no longer feed water to fireboxes or link to hose nozzles.

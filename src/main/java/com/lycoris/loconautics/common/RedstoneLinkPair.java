@@ -110,6 +110,10 @@ public final class RedstoneLinkPair {
         secondFreqB = b.copy();
     }
 
+    public boolean isBound() {
+        return !(firstFreqA.isEmpty() && firstFreqB.isEmpty()) && !(secondFreqA.isEmpty() && secondFreqB.isEmpty());
+    }
+
     public ItemStack getFirstFreqA() {
         return firstFreqA;
     }

@@ -272,21 +272,23 @@ public class BoilerBogeyBlockEntity extends AbstractBogeyBlockEntity implements 
         String step = nextStepKey();
         if (step == null) return false;
         LoconauticsLang.translate("gui.goggles.bogey_stats").forGoggles(tooltip);
-        LoconauticsLang.translate("gui.goggles.bogey_incomplete").style(ChatFormatting.RED).forGoggles(tooltip);
+        LoconauticsLang.translate(isComplete() ? "gui.goggles.bogey_unbound" : "gui.goggles.bogey_incomplete")
+                .style(ChatFormatting.RED).forGoggles(tooltip);
         LoconauticsLang.translate("gui.goggles.boiler_next_step").style(ChatFormatting.GRAY).forGoggles(tooltip);
         LoconauticsLang.translate("gui.goggles.bogey_step_" + step).style(ChatFormatting.YELLOW).forGoggles(tooltip, 1);
         return true;
     }
 
     @Nullable
-    private String nextStepKey() {
+    public String nextStepKey() {
         CompoundTag data = getBogeyData();
         if (!hasChassis()) return BogeyPiece.CHASSIS.id();
         if (wheelPairs() == 0) return "wheels";
         for (BogeyPiece piece : new BogeyPiece[]{BogeyPiece.FRAME, BogeyPiece.PISTONS, BogeyPiece.VALVE}) {
             if (!piece.installed(data)) return piece.id();
         }
-        return wheelPairs() > 1 && !BogeyPiece.RODS.installed(data) ? BogeyPiece.RODS.id() : null;
+        if (wheelPairs() > 1 && !BogeyPiece.RODS.installed(data)) return BogeyPiece.RODS.id();
+        return throttleLinks.isBound() && steerLinks.isBound() ? null : "frequencies";
     }
 
     public boolean installPiece(BogeyPiece piece, String color) {
