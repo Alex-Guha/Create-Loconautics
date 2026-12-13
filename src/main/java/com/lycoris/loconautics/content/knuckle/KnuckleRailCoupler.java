@@ -155,35 +155,6 @@ public final class KnuckleRailCoupler {
     private static long step;
     private static boolean probed;
 
-    private static final Map<KnuckleBlockEntity, Long> TRACED_308 = new HashMap<>();
-
-    public static void trace308(KnuckleBlockEntity owner, ServerSubLevel subA, Vector3dc hingeA, ServerSubLevel subB,
-                                Vector3dc hingeB, boolean bar) {
-        long now = subA.getLevel().getGameTime();
-        if (now - TRACED_308.getOrDefault(owner, -20L) < 20L) {
-            return;
-        }
-        TRACED_308.put(owner, now);
-        Vector3d worldA = subA.logicalPose().transformPosition(new Vector3d(hingeA));
-        Vector3d worldB = subB.logicalPose().transformPosition(new Vector3d(hingeB));
-        RailFrame frameA = RailFrame.of(subA, SableTrainRegistry.bySubLevel(subA.getUniqueId()));
-        double out = worldB.sub(worldA, new Vector3d()).dot(worldA.sub(frameA.anchor(), new Vector3d()));
-        LoconauticsConstants.LOGGER.info("[iss308] pair {} {} branch={} gap={} crossed={} A[{}] B[{}]",
-                shortId(subA.getUniqueId()), shortId(subB.getUniqueId()), bar ? "bar" : "joint",
-                KnuckleTuning.fmt(worldA.distance(worldB)), out < 0.0, state308(subA), state308(subB));
-    }
-
-    private static String state308(ServerSubLevel sub) {
-        SableTrain train = SableTrainRegistry.bySubLevel(sub.getUniqueId());
-        if (train == null) {
-            return "no train";
-        }
-        return "mode=" + RailFrame.modeOf(train) + " derailed=" + train.isDerailed() + " physics=" + train.isPhysics()
-                + " offTrack=" + train.hasOffTrackBogey() + " locked=" + ExternalForceDerail.staffLocked(sub)
-                + " holds=" + ExternalForceDerail.staffHolds(sub)
-                + " blocked=" + (BLOCKED_UNTIL.getOrDefault(sub.getUniqueId(), 0L) > step);
-    }
-
     public static void put(KnuckleBlockEntity owner, Pair pair) {
         PAIRS.put(owner, pair);
     }

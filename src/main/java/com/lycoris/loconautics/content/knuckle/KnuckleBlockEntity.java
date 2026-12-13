@@ -5,6 +5,7 @@ import com.lycoris.loconautics.LoconauticsConstants;
 import com.lycoris.loconautics.common.copycat.CopycatBlockLogic;
 import com.lycoris.loconautics.common.copycat.CopycatMaterialHolder;
 import com.lycoris.loconautics.common.copycat.CopycatMaterialStore;
+import com.lycoris.loconautics.content.controls.panel.target.PanelSignals;
 import com.lycoris.loconautics.content.steelcable.SteelCableHolder;
 import com.lycoris.loconautics.content.steelcable.SteelCableHolderBehaviour;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -22,9 +23,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -42,19 +45,19 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
     private boolean coupled;
     private boolean panelLocked;
 
-    private transient long rotateLockUntil;
-    private transient long coupleLockUntil;
-    @Nullable private transient UUID holdSubLevelId;
-    @Nullable private transient BlockPos holdLocalPos;
+    private long rotateLockUntil;
+    private long coupleLockUntil;
+    @Nullable private UUID holdSubLevelId;
+    @Nullable private BlockPos holdLocalPos;
 
-    private transient long engagedAt = NOT_ENGAGED;
-    private transient double engageFrom = KnuckleTuning.REST_LENGTH;
-    private transient int missingScans;
-    private transient KnuckleJoint.Live joint;
+    private long engagedAt = NOT_ENGAGED;
+    private double engageFrom = KnuckleTuning.REST_LENGTH;
+    private int missingScans;
+    private KnuckleJoint.Live joint;
 
-    private transient float clip;
-    private transient boolean clipLatched;
-    private transient double clipClock = Double.NaN;
+    private float clip;
+    private boolean clipLatched;
+    private double clipClock = Double.NaN;
 
     private final CopycatMaterialStore copycat = new CopycatMaterialStore(this);
 
@@ -129,12 +132,20 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
     }
 
     @Override
+    public void lazyTick() {
+        super.lazyTick();
+        if (level instanceof ServerLevel serverLevel) {
+            setPanelLocked(PanelSignals.at(serverLevel, getBlockPos()) > 0);
+        }
+    }
+
+    @Override
     public CopycatMaterialStore copycat() {
         return copycat;
     }
 
     @Override
-    public net.neoforged.neoforge.client.model.data.ModelData getModelData() {
+    public ModelData getModelData() {
         return CopycatBlockLogic.modelData(copycat);
     }
 
@@ -188,16 +199,13 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
 
     private void traceTransition(String what) {
         if (level != null && !level.isClientSide()) {
-            LoconauticsConstants.LOGGER.info("[knuckle] {} {} partner={} tick={}", what, getBlockPos(),
+            LoconauticsConstants.TRACE.info("[knuckle] {} {} partner={} tick={}", what, getBlockPos(),
                     partnerSubLevelId, level.getGameTime());
         }
     }
 
     public void clearConnection() {
         traceTransition("uncouple");
-        StackTraceElement[] frames = new Throwable().getStackTrace();
-        LoconauticsConstants.LOGGER.info("[iss234k] clearConnection {} called from {} < {} < {}", getBlockPos(),
-                frames.length > 1 ? frames[1] : "?", frames.length > 2 ? frames[2] : "?", frames.length > 3 ? frames[3] : "?");
         returnContacts();
         releaseCoupling();
         coupled = false;
@@ -236,15 +244,17 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
     void holdApartFrom(UUID otherSubLevel, BlockPos otherLocalPos) {
         holdSubLevelId = otherSubLevel;
         holdLocalPos = otherLocalPos;
+        setChanged();
     }
 
     void releaseHold() {
         holdSubLevelId = null;
         holdLocalPos = null;
+        setChanged();
     }
 
-    boolean isHeldApart() {
-        return holdSubLevelId != null;
+    boolean holdsApart(UUID otherSubLevel, BlockPos otherLocalPos) {
+        return otherSubLevel.equals(holdSubLevelId) && otherLocalPos.equals(holdLocalPos);
     }
 
     @Nullable
@@ -291,9 +301,8 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
             engagedAt = level.getGameTime();
             engageFrom = worldA.distance(worldB);
         }
-        boolean bar308 = KnuckleRailCoupler.rigid(subLevel) && KnuckleRailCoupler.rigid(partnerSub);
-        KnuckleRailCoupler.trace308(this, subLevel, hingeA, partnerSub, hingeB, bar308);
-        if (bar308) {
+        boolean bar = KnuckleRailCoupler.rigid(subLevel) && KnuckleRailCoupler.rigid(partnerSub);
+        if (bar) {
             KnuckleJoint.release(joint);
             joint = null;
             double length = engageFrom + (KnuckleTuning.REST_LENGTH - engageFrom) * engageGain();
@@ -355,20 +364,16 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
         return hingeLocal(getBlockPos(), getBlockState().getValue(KnuckleBlock.FACING));
     }
 
-    // negative once the two cars have passed through each other, where a plain distance still reads as coupled
-    public double signedHingeGap(ServerSubLevel own, ServerSubLevel partner, KnuckleBlockEntity mate) {
-        Direction facing = getBlockState().getValue(KnuckleBlock.FACING);
-        Vector3d outward = own.logicalPose().transformNormal(
-                new Vector3d(facing.getStepX(), facing.getStepY(), facing.getStepZ()), new Vector3d());
-        Vector3d here = own.logicalPose().transformPosition(hingePlot());
-        Vector3d there = partner.logicalPose().transformPosition(mate.hingePlot());
-        return there.sub(here).dot(outward);
-    }
-
     @Nullable
     public TwistLink twistLink(ServerSubLevel own) {
-        if (!isConnected() || level == null || partnerLocalPos == null || !isController(own.getUniqueId())
-                || !(level.getBlockEntity(partnerLocalPos) instanceof KnuckleBlockEntity partner)
+        if (!isConnected() || level == null || partnerLocalPos == null || !isController(own.getUniqueId())) {
+            return null;
+        }
+        SubLevelContainer container = SubLevelContainer.getContainer(level);
+        if (container == null
+                || !(container.getSubLevel(partnerSubLevelId) instanceof ServerSubLevel partnerSub)
+                || partnerSub.isRemoved()
+                || !(partnerSub.getLevel().getBlockEntity(partnerLocalPos) instanceof KnuckleBlockEntity partner)
                 || !partner.isConnected()) {
             return null;
         }
@@ -393,6 +398,10 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
             tag.putLong("PartnerLocalPos", partnerLocalPos.asLong());
         }
         tag.putBoolean("Coupled", coupled);
+        if (holdSubLevelId != null && holdLocalPos != null) {
+            tag.putString("HoldSubLevel", holdSubLevelId.toString());
+            tag.putLong("HoldLocalPos", holdLocalPos.asLong());
+        }
         if (clientPacket) {
             tag.putBoolean("PanelLocked", panelLocked);
         }
@@ -411,6 +420,8 @@ public class KnuckleBlockEntity extends SmartBlockEntity implements PartialSafeN
         partnerSubLevelId = tag.contains("PartnerSubLevel") ? UUID.fromString(tag.getString("PartnerSubLevel")) : null;
         partnerLocalPos = tag.contains("PartnerLocalPos") ? BlockPos.of(tag.getLong("PartnerLocalPos")) : null;
         coupled = tag.getBoolean("Coupled");
+        holdSubLevelId = tag.contains("HoldSubLevel") ? UUID.fromString(tag.getString("HoldSubLevel")) : null;
+        holdLocalPos = tag.contains("HoldLocalPos") ? BlockPos.of(tag.getLong("HoldLocalPos")) : null;
         if (clientPacket) {
             panelLocked = tag.getBoolean("PanelLocked");
         }

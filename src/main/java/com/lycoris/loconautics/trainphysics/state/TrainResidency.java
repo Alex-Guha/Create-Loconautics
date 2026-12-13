@@ -4,6 +4,7 @@ import com.lycoris.loconautics.LoconauticsConstants;
 import com.lycoris.loconautics.common.sable.SableHolding;
 import com.lycoris.loconautics.common.sable.SableTeleportation;
 import com.lycoris.loconautics.content.analogcontroller.AnalogControllerBlockEntity;
+import com.lycoris.loconautics.content.knuckle.KnuckleConnectionManager;
 import com.lycoris.loconautics.content.schedule.SableScheduleRuntime;
 import com.lycoris.loconautics.content.schedule.ScheduleConductor;
 import com.lycoris.loconautics.network.packets.train.SableTrainSyncPacket;
@@ -590,7 +591,7 @@ public final class TrainResidency {
         for (SableTrain car : back) {
             ServerSubLevel sub = resolve(car);
             if (sub != null) {
-                GhostKnuckles.reengage(car, sub);
+                KnuckleConnectionManager.releaseEngagements(sub);
             }
         }
     }

@@ -36,6 +36,9 @@
 - Derailed trains spin their wheels on key presses, burning boiler steam.
 - Derailed trains keep sliding on ice when you hold forward.
 - Derailed wheel sparks and sounds start when the wheels touch ground.
+- Knuckles stay apart after you wrench them uncoupled.
+- Derailed knuckle pairs no longer keep coupling and breaking.
+- Knuckles let go of cars destroyed while theirs was unloaded.
 
 ### Added
 - Small engines take fuel through the nozzle face, the same as the bottom.

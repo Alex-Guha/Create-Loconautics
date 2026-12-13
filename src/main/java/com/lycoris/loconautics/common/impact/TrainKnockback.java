@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.common.impact;
 
+import com.lycoris.loconautics.content.knuckle.KnuckleRailCoupler;
 import com.lycoris.loconautics.trainphysics.debug.force.ForceSource;
 import com.lycoris.loconautics.trainphysics.debug.force.ForceTrace;
 import com.lycoris.loconautics.trainphysics.SableTrain;
@@ -18,6 +19,7 @@ import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
+import java.util.Locale;
 import java.util.UUID;
 
 public final class TrainKnockback {
@@ -112,7 +114,7 @@ public final class TrainKnockback {
 
         handle.addLinearAndAngularVelocity(worldDeltaVelocity, deltaOmegaWorld);
         ForceTrace.deltaV(sub, ForceSource.KNOCKBACK, worldDeltaVelocity, worldPoint,
-                "off center knockback, spin " + String.format(java.util.Locale.ROOT, "%.3f",
+                "off center knockback, spin " + String.format(Locale.ROOT, "%.3f",
                         deltaOmegaWorld.length()) + " rad/s");
     }
 
@@ -147,10 +149,10 @@ public final class TrainKnockback {
         container.physicsSystem().getPipeline().wakeUp(sub);
         handle.addLinearAndAngularVelocity(dvWorld, new Vector3d());
         ForceTrace.deltaV(sub, ForceSource.RAIL_RECOIL, dvWorld, new Vector3d(sub.logicalPose().position()),
-                "recoil resolved onto the rail, " + String.format(java.util.Locale.ROOT, "%.3f", alongMps)
+                "recoil resolved onto the rail, " + String.format(Locale.ROOT, "%.3f", alongMps)
                         + " b/s along tangent");
         train.setSpeed(train.speed() + alongMps / 20.0);
-        com.lycoris.loconautics.content.knuckle.KnuckleRailCoupler.noteExternal(id, alongMps);
+        KnuckleRailCoupler.noteExternal(id, alongMps);
     }
 
     public static int applyKnockbackToAllSubLevels(ServerLevel level, Vector3d worldDeltaVelocity) {

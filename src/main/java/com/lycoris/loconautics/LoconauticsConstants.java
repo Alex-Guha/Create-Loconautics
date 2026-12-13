@@ -36,8 +36,6 @@ public final class LoconauticsConstants {
 
     public static final int GHOSTCREATE_REPAIR_STEPS = 8;
 
-    public static final double GHOSTCREATE_HINGE_TOLERANCE_BLOCKS = 0.75;
-
     public static final int MANEUVER_DEAD_END_RETRY_TICKS = 100;
 
     public static final int MANEUVER_DEFAULT_PERCENT = 10;

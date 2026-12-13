@@ -1,7 +1,7 @@
 package com.lycoris.loconautics.content.knuckle;
 
 import com.lycoris.loconautics.LoconauticsConstants;
-import com.lycoris.loconautics.common.sable.SableTeleportation;
+import com.lycoris.loconautics.common.strand.RemovedSubLevels;
 import com.lycoris.loconautics.config.LoconauticsConfig;
 import com.lycoris.loconautics.trainphysics.SableTrain;
 import com.lycoris.loconautics.common.sable.SubLevelBlocks;
@@ -26,9 +26,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class KnuckleConnectionManager {
 
@@ -48,7 +46,6 @@ public final class KnuckleConnectionManager {
     private static final class Watcher implements SubLevelObserver {
 
         private final ServerLevel level;
-        private final Set<UUID> removed = ConcurrentHashMap.newKeySet();
         private List<Watch> watched = new ArrayList<>();
         private int ticks;
 
@@ -61,9 +58,6 @@ public final class KnuckleConnectionManager {
             if (reason == SubLevelRemovalReason.REMOVED) {
                 KnuckleJoint.releaseAllFor(subLevel.getUniqueId());
                 KnuckleRailCoupler.releaseAllFor(subLevel.getUniqueId());
-                if (!SableTeleportation.isInFlight(subLevel.getUniqueId())) {
-                    removed.add(subLevel.getUniqueId());
-                }
             }
         }
 
@@ -77,38 +71,27 @@ public final class KnuckleConnectionManager {
                 return;
             }
             Map<UUID, List<KnuckleBlockEntity>> knuckles = collectKnuckles(container);
-            dropRemovedPartners(container, knuckles);
             if (knuckles.isEmpty()) {
                 return;
+            }
+            for (Map.Entry<UUID, List<KnuckleBlockEntity>> entry : knuckles.entrySet()) {
+                ServerSubLevel sub = asSubLevel(container, entry.getKey());
+                if (sub == null) {
+                    continue;
+                }
+                for (KnuckleBlockEntity be : entry.getValue()) {
+                    releaseHoldIfParted(container, sub, be);
+                }
             }
             scanForNewConnections(container, knuckles);
             validateExistingConnections(container, knuckles);
         }
 
-        private void dropRemovedPartners(ServerSubLevelContainer container, Map<UUID, List<KnuckleBlockEntity>> knuckles) {
-            if (removed.isEmpty()) {
-                return;
-            }
-            for (List<KnuckleBlockEntity> list : knuckles.values()) {
-                for (KnuckleBlockEntity be : list) {
-                    UUID partner = be.getPartnerSubLevelId();
-                    // a teleport removes the body and loads it again under the same id, that partner is alive
-                    boolean alive = partner != null && container.getSubLevel(partner) instanceof ServerSubLevel live
-                            && !live.isRemoved();
-                    if (partner != null && removed.contains(partner) && !alive) {
-                        LoconauticsConstants.LOGGER.info("[iss234k] uncouple {} reason=partner was removed", be.getBlockPos());
-                        be.clearConnection();
-                        be.clearPartner();
-                    }
-                }
-            }
-            removed.clear();
-        }
-
         private void coupleWatched() {
             for (Watch w : watched) {
                 if (w.subA().isRemoved() || w.subB().isRemoved() || w.beA().isRemoved() || w.beB().isRemoved()
-                        || !available(w.beA()) || !available(w.beB())) {
+                        || !available(w.beA()) || !available(w.beB())
+                        || heldApart(w.subA(), w.beA(), w.subB(), w.beB())) {
                     continue;
                 }
                 if (canConnect(freeOf(w.beA(), w.subA()), freeOf(w.beB(), w.subB()))) {
@@ -136,7 +119,7 @@ public final class KnuckleConnectionManager {
                 Free a = free.get(i);
                 for (int j = i + 1; j < free.size() && !a.be().isConnected(); j++) {
                     Free b = free.get(j);
-                    if (b.be().isConnected()) {
+                    if (b.be().isConnected() || heldApart(a.sub(), a.be(), b.sub(), b.be())) {
                         continue;
                     }
                     if (canConnect(a, b)) {
@@ -150,25 +133,27 @@ public final class KnuckleConnectionManager {
         }
 
         private boolean available(KnuckleBlockEntity be) {
-            return !be.isConnected() && !be.isReleasing() && !be.isCouplingLocked() && !be.isRedstoneLocked()
-                    && !stillHeldApart(be);
+            return !be.isConnected() && !be.isReleasing() && !be.isCouplingLocked() && !be.isRedstoneLocked();
         }
 
-        private boolean stillHeldApart(KnuckleBlockEntity be) {
-            if (!be.isHeldApart()) {
-                return false;
+        private void releaseHoldIfParted(ServerSubLevelContainer container, ServerSubLevel own, KnuckleBlockEntity be) {
+            if (be.holdSubLevelId() == null) {
+                return;
             }
-            ServerSubLevelContainer container = SubLevelContainer.getContainer(level);
-            ServerSubLevel own = Sable.HELPER.getContaining(be) instanceof ServerSubLevel s ? s : null;
-            ServerSubLevel other = container == null ? null : asSubLevel(container, be.holdSubLevelId());
-            if (own != null && other != null && be.holdLocalPos() != null
+            ServerSubLevel other = asSubLevel(container, be.holdSubLevelId());
+            if (other == null) {
+                if (RemovedSubLevels.contains(be.holdSubLevelId())) {
+                    be.releaseHold();
+                }
+                return;
+            }
+            if (be.holdLocalPos() != null
                     && other.getLevel().getBlockEntity(be.holdLocalPos()) instanceof KnuckleBlockEntity otherBe
                     && hingeGap(own, be, other, otherBe) < KnuckleTuning.mateOpenGap) {
-                return true;
+                return;
             }
             be.releaseHold();
-            LoconauticsConstants.LOGGER.info("[maneuver] decouple lock released {}", be.getBlockPos());
-            return false;
+            LoconauticsConstants.TRACE.info("[maneuver] decouple lock released {}", be.getBlockPos());
         }
 
         private Free freeOf(KnuckleBlockEntity be, ServerSubLevel sub) {
@@ -211,14 +196,24 @@ public final class KnuckleConnectionManager {
         }
 
         private void tickRelease(ServerSubLevelContainer container, ServerSubLevel sub, KnuckleBlockEntity be) {
-            ServerSubLevel partnerSub = asSubLevel(container, be.getPartnerSubLevelId());
+            UUID partnerId = be.getPartnerSubLevelId();
             BlockPos partnerPos = be.getPartnerLocalPos();
-            if (partnerSub == null || partnerPos == null
-                    || !(partnerSub.getLevel().getBlockEntity(partnerPos) instanceof KnuckleBlockEntity partnerBe)) {
+            if (partnerId == null || partnerPos == null) {
                 be.clearPartner();
                 return;
             }
-            if (canResume(sub, be, partnerBe)) {
+            ServerSubLevel partnerSub = asSubLevel(container, partnerId);
+            if (partnerSub == null) {
+                if (RemovedSubLevels.contains(partnerId)) {
+                    be.clearPartner();
+                }
+                return;
+            }
+            if (!(partnerSub.getLevel().getBlockEntity(partnerPos) instanceof KnuckleBlockEntity partnerBe)) {
+                be.clearPartner();
+                return;
+            }
+            if (canResume(sub, be, partnerSub, partnerBe)) {
                 be.setConnection(partnerSub.getUniqueId(), partnerPos);
                 partnerBe.setConnection(sub.getUniqueId(), be.getBlockPos());
                 SubLevelContacts.disableCoupled(sub, partnerSub);
@@ -233,17 +228,18 @@ public final class KnuckleConnectionManager {
             UUID partnerId = be.getPartnerSubLevelId();
             BlockPos partnerPos = be.getPartnerLocalPos();
             if (partnerId == null || partnerPos == null) {
-                LoconauticsConstants.LOGGER.info("[iss234k] uncouple {} reason=no partner recorded", be.getBlockPos());
                 be.clearConnection();
                 return;
             }
             SubLevel loaded = container.getSubLevel(partnerId);
             if (loaded == null) {
+                if (RemovedSubLevels.contains(partnerId)) {
+                    be.clearConnection();
+                    be.clearPartner();
+                }
                 return;
             }
             if (!(loaded instanceof ServerSubLevel partnerSub) || partnerSub.isRemoved()) {
-                LoconauticsConstants.LOGGER.info("[iss234k] uncouple {} reason=partner removed or not a server sub level",
-                        be.getBlockPos());
                 be.clearConnection();
                 be.clearPartner();
                 return;
@@ -253,12 +249,6 @@ public final class KnuckleConnectionManager {
                     || !sub.getUniqueId().equals(partnerBe.getPartnerSubLevelId())
                     || !be.getBlockPos().equals(partnerBe.getPartnerLocalPos())) {
                 if (be.partnerMissedTooLong()) {
-                    LoconauticsConstants.LOGGER.info("[iss234k] uncouple {} reason=partner block entity missing partnerPos={} "
-                            + "partnerBe={} partnerBack={} mePosOnPartner={} level={}", be.getBlockPos(), partnerPos,
-                            partnerSub.getLevel().getBlockEntity(partnerPos),
-                            partnerSub.getLevel().getBlockEntity(partnerPos) instanceof KnuckleBlockEntity back
-                                    ? back.getPartnerLocalPos() + "/" + back.getPartnerSubLevelId() : "n/a",
-                            be.getBlockPos(), partnerSub.getLevel().dimension().location());
                     be.clearConnection();
                     be.clearPartner();
                 }
@@ -267,20 +257,18 @@ public final class KnuckleConnectionManager {
             be.partnerSeen();
             SubLevelContacts.disableCoupled(sub, partnerSub);
             double gap = hingeGap(sub, be, partnerSub, partnerBe);
-            if (be.isRedstoneLocked() || partnerBe.isRedstoneLocked() || tornApart(be, sub, partnerSub, gap)) {
-                LoconauticsConstants.LOGGER.info("[iss234k] uncouple {} reason=torn or locked gap={} redstone={}/{} "
-                                + "derailed={}/{}", be.getBlockPos(), gap, be.isRedstoneLocked(),
-                        partnerBe.isRedstoneLocked(), KnuckleJoint.derailed(sub), KnuckleJoint.derailed(partnerSub));
-                disconnect(level, be.getBlockPos());
+            if (be.isRedstoneLocked() || partnerBe.isRedstoneLocked()) {
+                partnerBe.clearConnection();
+                be.clearConnection();
                 return;
+            }
+            if (tornApart(be, sub, partnerSub, gap)) {
+                disconnect(level, be.getBlockPos());
             }
         }
     }
 
     private static void connect(ServerSubLevel subA, KnuckleBlockEntity beA, ServerSubLevel subB, KnuckleBlockEntity beB) {
-        if (!KnuckleRailCoupler.glued(subA) || !KnuckleRailCoupler.glued(subB)) {
-            return;
-        }
         beA.setConnection(subB.getUniqueId(), beB.getBlockPos());
         beB.setConnection(subA.getUniqueId(), beA.getBlockPos());
         SubLevelContacts.disableCoupled(subA, subB);
@@ -315,12 +303,20 @@ public final class KnuckleConnectionManager {
     }
 
     // a redstone release that never parted resumes from the frame the clip was left on
-    private static boolean canResume(ServerSubLevel sub, KnuckleBlockEntity be, KnuckleBlockEntity partnerBe) {
+    private static boolean canResume(ServerSubLevel sub, KnuckleBlockEntity be,
+                                     ServerSubLevel partnerSub, KnuckleBlockEntity partnerBe) {
         return partnerBe.isReleasing()
                 && sub.getUniqueId().equals(partnerBe.getPartnerSubLevelId())
                 && be.getBlockPos().equals(partnerBe.getPartnerLocalPos())
                 && !be.isRedstoneLocked() && !partnerBe.isRedstoneLocked()
-                && !be.isCouplingLocked() && !partnerBe.isCouplingLocked();
+                && !be.isCouplingLocked() && !partnerBe.isCouplingLocked()
+                && KnuckleRailCoupler.rigid(sub) && KnuckleRailCoupler.rigid(partnerSub);
+    }
+
+    private static boolean heldApart(ServerSubLevel subA, KnuckleBlockEntity beA,
+                                     ServerSubLevel subB, KnuckleBlockEntity beB) {
+        return beA.holdsApart(subB.getUniqueId(), beB.getBlockPos())
+                || beB.holdsApart(subA.getUniqueId(), beA.getBlockPos());
     }
 
     private static double hingeGap(ServerSubLevel subA, KnuckleBlockEntity beA,
@@ -339,11 +335,28 @@ public final class KnuckleConnectionManager {
         if (!(serverLevel.getBlockEntity(worldPos) instanceof KnuckleBlockEntity be) || !be.isConnected()) {
             return;
         }
+        ServerSubLevel own = Sable.HELPER.getContaining(be) instanceof ServerSubLevel s ? s : null;
+        UUID partnerId = be.getPartnerSubLevelId();
+        BlockPos partnerPos = be.getPartnerLocalPos();
         KnuckleBlockEntity partnerBe = loadedPartner(serverLevel, be);
-        if (partnerBe != null && partnerBe.isConnected()) {
+        if (partnerBe != null && partnerBe.isConnected() && be.getBlockPos().equals(partnerBe.getPartnerLocalPos())) {
             partnerBe.clearConnection();
+            partnerBe.clearPartner();
+            if (own != null) {
+                partnerBe.holdApartFrom(own.getUniqueId(), be.getBlockPos());
+            }
         }
         be.clearConnection();
+        be.clearPartner();
+        if (partnerId != null && partnerPos != null) {
+            be.holdApartFrom(partnerId, partnerPos);
+        }
+    }
+
+    public static void releaseEngagements(ServerSubLevel sub) {
+        for (KnuckleBlockEntity knuckle : SubLevelBlocks.findAll(sub, KnuckleBlockEntity.class)) {
+            knuckle.releaseCoupling();
+        }
     }
 
     public static void sever(Level level, BlockPos worldPos) {

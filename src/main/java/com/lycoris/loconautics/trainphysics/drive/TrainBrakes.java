@@ -4,6 +4,7 @@ import com.lycoris.loconautics.trainphysics.debug.force.ForceSource;
 import com.lycoris.loconautics.trainphysics.debug.force.ForceTrace;
 import com.lycoris.loconautics.config.LoconauticsConfig;
 import com.lycoris.loconautics.content.brakes.HandbrakeBlock;
+import com.lycoris.loconautics.content.knuckle.KnuckleRailCoupler;
 import com.lycoris.loconautics.trainphysics.SableTrain;
 import com.lycoris.loconautics.common.sable.SubLevelBlocks;
 import dev.ryanhcode.sable.api.physics.force.ForceTotal;
@@ -194,7 +195,7 @@ public final class TrainBrakes {
         ForceTotal forces = new ForceTotal();
         forces.applyLinearImpulse(localImpulse);
         handle.applyForcesAndReset(forces);
-        com.lycoris.loconautics.content.knuckle.KnuckleRailCoupler.noteExternal(sub.getUniqueId(),
+        KnuckleRailCoupler.noteExternal(sub.getUniqueId(),
                 -decel * dt * Math.signum(vTan));
         ForceTrace.impulse(sub, source, worldImpulse, railPoint,
                 "scale=" + fmt(scale) + " decel=" + fmt(decel) + " of " + fmt(BRAKE_DECEL)

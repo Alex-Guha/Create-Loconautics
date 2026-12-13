@@ -6,13 +6,12 @@ import com.lycoris.loconautics.common.SubLevelAssemblyUtil;
 import com.lycoris.loconautics.common.sable.SableTeleportation;
 import com.lycoris.loconautics.common.track.BogeyTrackFit;
 import com.lycoris.loconautics.config.LoconauticsConfig;
-import com.lycoris.loconautics.content.knuckle.KnuckleBlockEntity;
+import com.lycoris.loconautics.content.knuckle.KnuckleConnectionManager;
 import com.lycoris.loconautics.content.knuckle.KnuckleTuning;
 import com.lycoris.loconautics.content.schedule.ScheduleConductor;
 import com.lycoris.loconautics.network.packets.train.SableTrainSyncPacket;
 import com.lycoris.loconautics.trainphysics.SableTrain;
 import com.lycoris.loconautics.trainphysics.sublevel.SablePlotFrame;
-import com.lycoris.loconautics.common.sable.SubLevelBlocks;
 import com.lycoris.loconautics.trainphysics.rail.RailSeams;
 import com.lycoris.loconautics.common.sable.SubLevelData;
 import com.lycoris.loconautics.trainphysics.TrainLength;
@@ -902,9 +901,7 @@ public final class SableTrainSpawner {
             if (sub == null) {
                 continue;
             }
-            for (KnuckleBlockEntity knuckle : SubLevelBlocks.findAll(sub, KnuckleBlockEntity.class)) {
-                knuckle.releaseCoupling();
-            }
+            KnuckleConnectionManager.releaseEngagements(sub);
         }
     }
 

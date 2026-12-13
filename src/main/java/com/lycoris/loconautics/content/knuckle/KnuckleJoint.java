@@ -1,8 +1,6 @@
 package com.lycoris.loconautics.content.knuckle;
 
 import com.lycoris.loconautics.LoconauticsConstants;
-import com.lycoris.loconautics.trainphysics.SableTrain;
-import com.lycoris.loconautics.trainphysics.state.SableTrainRegistry;
 import dev.ryanhcode.sable.api.physics.PhysicsPipeline;
 import dev.ryanhcode.sable.api.physics.constraint.ConstraintJointAxis;
 import dev.ryanhcode.sable.api.physics.constraint.GenericConstraintConfiguration;
@@ -90,15 +88,10 @@ public final class KnuckleJoint {
         long now = subA.getLevel().getGameTime();
         if (KnuckleTuning.trace && now - current.traced >= TRACE_TICKS) {
             current.traced = now;
-            LoconauticsConstants.LOGGER.info("[knuckle] joint gap=" + KnuckleTuning.fmt(gap) + " length="
+            LoconauticsConstants.TRACE.info("[knuckle] joint gap=" + KnuckleTuning.fmt(gap) + " length="
                     + KnuckleTuning.fmt(length));
         }
         return current;
-    }
-
-    public static boolean derailed(ServerSubLevel sub) {
-        SableTrain train = SableTrainRegistry.bySubLevel(sub.getUniqueId());
-        return train != null && train.isDerailed();
     }
 
     private static Live create(PhysicsPipeline pipeline, ServerSubLevel subA, Vector3dc hingeA, ServerSubLevel subB, Vector3dc hingeB) {

@@ -43,15 +43,11 @@ public final class KnuckleDetacher implements ConnectorDetacher {
         for (KnuckleBlockEntity knuckle : SubLevelBlocks.findAll(sub, KnuckleBlockEntity.class)) {
             BlockPos partnerPos = knuckle.getPartnerLocalPos();
             if (!knuckle.isConnected() || partnerPos == null || !subB.equals(knuckle.getPartnerSubLevelId())
-                    || !(other.getLevel().getBlockEntity(partnerPos) instanceof KnuckleBlockEntity partner)) {
+                    || !(other.getLevel().getBlockEntity(partnerPos) instanceof KnuckleBlockEntity)) {
                 continue;
             }
             BlockPos ownPos = knuckle.getBlockPos();
             KnuckleConnectionManager.disconnect(sub.getLevel(), ownPos);
-            knuckle.clearPartner();
-            partner.clearPartner();
-            knuckle.holdApartFrom(subB, partnerPos);
-            partner.holdApartFrom(subA, ownPos);
             LoconauticsConstants.LOGGER.info("[maneuver] decoupled knuckles {} on {} and {} on {}", ownPos, subA,
                     partnerPos, subB);
             split = true;
