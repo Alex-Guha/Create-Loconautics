@@ -2,6 +2,7 @@ package com.lycoris.loconautics.content.knuckle;
 
 import com.lycoris.loconautics.common.ShiftPlacement;
 import com.lycoris.loconautics.common.copycat.CopycatBlockLogic;
+import com.lycoris.loconautics.common.copycat.CopycatMaterialBlock;
 import com.lycoris.loconautics.common.copycat.CopycatPlacement;
 import com.lycoris.loconautics.common.strand.StrandRemap;
 import com.lycoris.loconautics.content.controls.panel.target.PanelSignals;
@@ -24,7 +25,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -45,11 +45,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Explosion;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.phys.HitResult;
-
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -58,7 +53,7 @@ import java.util.Map;
 
 public class KnuckleBlock extends HorizontalDirectionalBlock
         implements IBE<KnuckleBlockEntity>, IWrenchable, BlockSubLevelCollisionShape,
-        BlockSubLevelAssemblyListener {
+        BlockSubLevelAssemblyListener, CopycatMaterialBlock {
 
     public static final BooleanProperty CONNECTED = BooleanProperty.create("connected");
 
@@ -358,67 +353,14 @@ public class KnuckleBlock extends HorizontalDirectionalBlock
     }
 
     @Override
-    public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
-                                    @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
-        return CopycatBlockLogic.appearance(state, level, pos, queryPos);
-    }
-
-    @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        return CopycatBlockLogic.materialAt(level, pos).getSoundType();
-    }
-
-    @Override
-    public float getFriction(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
-        return CopycatBlockLogic.materialAt(level, pos).getFriction(level, pos, entity);
-    }
-
-    @Override
-    public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
-        return CopycatBlockLogic.materialAt(level, pos).canHarvestBlock(level, pos, player);
-    }
-
-    @Override
-    public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
-        return CopycatBlockLogic.materialAt(level, pos).getExplosionResistance(level, pos, explosion);
-    }
-
-    @Override
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         return CopycatBlockLogic.materialAt(level, pos).getDestroyProgress(player, level, pos);
-    }
-
-    @Override
-    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
-        return CopycatBlockLogic.materialAt(level, pos).canEntityDestroy(level, pos, entity);
-    }
-
-    @Override
-    public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
-        return CopycatBlockLogic.materialAt(level, pos).getEnchantPowerBonus(level, pos);
-    }
-
-    @Override
-    public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState sameState,
-                                     LivingEntity entity, int particles) {
-        return CopycatBlockLogic.materialAt(level, pos).addLandingEffects(level, pos, sameState, entity, particles);
-    }
-
-    @Override
-    public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) {
-        return CopycatBlockLogic.materialAt(level, pos).addRunningEffects(level, pos, entity);
     }
 
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float distance) {
         BlockState material = CopycatBlockLogic.materialAt(level, pos);
         material.getBlock().fallOn(level, material, pos, entity, distance);
-    }
-
-    @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
-                                       Player player) {
-        return CopycatBlockLogic.cloneStack(new ItemStack(this), target, level, pos, player);
     }
 
     @Override
