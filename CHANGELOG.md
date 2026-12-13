@@ -33,6 +33,7 @@
 - Picked or broken panel parts keep showing which block they are bound to.
 - Bound panel parts keep their blocks when a train is assembled.
 - Long trains stop losing cars when the world loads them back.
+- Derailed trains spin their wheels on key presses, burning boiler steam.
 
 ### Added
 - Small engines take fuel through the nozzle face, the same as the bottom.

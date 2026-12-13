@@ -105,7 +105,7 @@ public class AnalogControllerClientHandler {
 
     public static double speedBarRatio(AnalogControllerBlockEntity be) {
         var marker = trainOf(be);
-        return marker == null ? powerRatio(be) : (int) (speedFraction(marker.speed(), marker) * 18) / 18.0;
+        return marker == null || marker.derailed() ? powerRatio(be) : (int) (speedFraction(marker.speed(), marker) * 18) / 18.0;
     }
 
     public static boolean onTrain(AnalogControllerBlockEntity be) {

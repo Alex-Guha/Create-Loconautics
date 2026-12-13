@@ -15,9 +15,12 @@ import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 public final class TrainPropulsion {
@@ -125,6 +128,8 @@ public final class TrainPropulsion {
 
     static final double STANDSTILL_SPEED = 1.0e-3;
 
+    private static final int DERAILED_SPIN_UP_TICKS = 40;
+
     static void applyDynamics(SableTrain train) {
         if (train.isDerailed() || train.isPhysics()) {
             return;
@@ -213,7 +218,11 @@ public final class TrainPropulsion {
     static void applyPropulsion(SableTrain train) {
         if (train.isDerailed()) {
             train.setPowered(false);
-            train.setWheelDrive(derailedWheelDrive(train));
+            // off the rail nothing else ramps the wheels, more bogeys take longer to spin up
+            double step = bearingAxleCapBpt() / (DERAILED_SPIN_UP_TICKS * Math.max(1, train.car().bogeys().size()));
+            train.setWheelDrive(train.wheelDrive()
+                    + Mth.clamp(derailedWheelDrive(train) - train.wheelDrive(), -step, step));
+            train.setDrivenBogeys(loadDerailedSources(train));
             return;
         }
         // wheeldrive is only consumed while derailed, clear it here so a rerailed car never carries a stale value
@@ -307,6 +316,27 @@ public final class TrainPropulsion {
         double rpm = axle.effectiveRpm();
         double cap = speedCeilingMps() / 20.0;
         return Math.max(-cap, Math.min(cap, AxleGearing.gearedSpeed(bearingAxleCapBpt(), axle.gearRatio(), rpm)));
+    }
+
+    // the consist solver skips derailed cars, so their sources draw power and list their bogeys from here
+    private static Map<BlockPos, Double> loadDerailedSources(SableTrain train) {
+        ServerSubLevel sub = SubLevelData.resolve(train.level(), train.car().subLevelId());
+        if (sub == null || sub.isRemoved()) {
+            return Map.of();
+        }
+        Map<BlockPos, Double> driven = new HashMap<>();
+        double mass = ConsistPower.consistMass(train, liveMass(sub));
+        for (TrainDriveSource source : DriveSources.valid(sub)) {
+            double strength = Math.abs(source.effectiveRpm());
+            source.setSlopeAngle(0.0);
+            source.setConsistLoad(mass, false, 1, strength, strength, 1.0, 1,
+                    new AxleGearing.Gearing(source.gearRatio(), source.maxGearRatio()));
+            BlockPos bogey = source.driverBogeyPos();
+            if (bogey != null) {
+                driven.put(bogey.subtract(sub.getPlot().getCenterBlock()), train.wheelDrive());
+            }
+        }
+        return driven;
     }
 
     static TrainDriveSource findDriveSource(SableTrain train, ServerSubLevelContainer container) {
