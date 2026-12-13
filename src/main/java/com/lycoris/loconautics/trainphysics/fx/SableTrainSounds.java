@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.trainphysics.fx;
 
+import com.lycoris.loconautics.common.BogeyContact;
 import com.lycoris.loconautics.trainphysics.state.SableTrainClientRegistry;
 import com.lycoris.loconautics.trainphysics.visual.BogeyWheelAnimator;
 import com.simibubi.create.AllSoundEvents;
@@ -224,7 +225,7 @@ public final class SableTrainSounds {
         }
         for (AbstractBogeyBlockEntity be : BogeyWheelAnimator.bogeysOf(sub)) {
             Vec3 c = sub.renderPose().transformPosition(Vec3.atCenterOf(be.getBlockPos()));
-            if (BogeyWheelAnimator.isGroundedAt(sub.getLevel(), c.x, c.y, c.z, BogeyWheelAnimator.railSide(be))) {
+            if (BogeyContact.touches(sub.getLevel(), c.x, c.y, c.z, BogeyWheelAnimator.railSide(be))) {
                 mc.level.playLocalSound(c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.0f, 0.55f,
                         false);
                 impactWait = 0;
@@ -236,7 +237,7 @@ public final class SableTrainSounds {
     private void grindAtGroundedBogeys(Minecraft mc, ClientSubLevel sub, float intensity, float pitch) {
         for (AbstractBogeyBlockEntity be : BogeyWheelAnimator.bogeysOf(sub)) {
             Vec3 c = sub.renderPose().transformPosition(Vec3.atCenterOf(be.getBlockPos()));
-            if (!BogeyWheelAnimator.isGroundedAt(sub.getLevel(), c.x, c.y, c.z, BogeyWheelAnimator.railSide(be))) {
+            if (!BogeyContact.touches(sub.getLevel(), c.x, c.y, c.z, BogeyWheelAnimator.railSide(be))) {
                 continue;
             }
             mc.level.playLocalSound(c.x, c.y, c.z, SoundEvents.GRINDSTONE_USE, SoundSource.NEUTRAL,

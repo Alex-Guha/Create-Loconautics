@@ -66,6 +66,7 @@ import dev.ryanhcode.sable.sublevel.system.SubLevelPhysicsSystem;
 import net.minecraft.core.BlockPos;
 import com.lycoris.loconautics.trainphysics.spawn.RerailBalance;
 import com.lycoris.loconautics.trainphysics.spawn.SubLevelMergeWatcher;
+import com.lycoris.loconautics.common.BogeyContact;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -721,10 +722,8 @@ public final class SableTrainDriver {
             boolean hanging = WheelColliders
                     .isUpsideDown(subLevel.getBlockState(cell));
             Vector3d w = sub.logicalPose().transformPosition(
-                    new Vector3d(cell.getX() + 0.5, cell.getY() + 0.5 + (hanging ? 1.5 : -1.5), cell.getZ() + 0.5),
-                    new Vector3d());
-            BlockPos foot = BlockPos.containing(w.x, w.y, w.z);
-            if (solidAt(world, foot) || solidAt(world, hanging ? foot.above() : foot.below())) {
+                    new Vector3d(cell.getX() + 0.5, cell.getY() + 0.5, cell.getZ() + 0.5), new Vector3d());
+            if (BogeyContact.touches(world, w.x, w.y, w.z, hanging ? -1.0 : 1.0)) {
                 return true;
             }
         }
@@ -743,10 +742,6 @@ public final class SableTrainDriver {
             }
         }
         return false;
-    }
-
-    static boolean solidAt(ServerLevel world, BlockPos pos) {
-        return !world.getBlockState(pos).getCollisionShape(world, pos).isEmpty();
     }
 
     public static Vector3d railTangent(Car car) {

@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.trainphysics.fx;
 
+import com.lycoris.loconautics.common.BogeyContact;
 import com.lycoris.loconautics.trainphysics.portal.PortalCutsClient;
 import com.lycoris.loconautics.trainphysics.state.SableTrainClientRegistry;
 import com.lycoris.loconautics.trainphysics.visual.BogeyWheelAnimator;
@@ -120,11 +121,11 @@ public final class SableTrainParticles {
                 for (AbstractBogeyBlockEntity be : bogeys) {
                     Vec3 c = bogeyCenter(sub, be);
                     double side = BogeyWheelAnimator.railSide(be);
-                    if (!BogeyWheelAnimator.isGroundedAt(sub.getLevel(), c.x, c.y, c.z, side)) {
+                    if (!BogeyContact.touches(sub.getLevel(), c.x, c.y, c.z, side)) {
                         continue;
                     }
                     emitCorners(mc, sub, be, true, cutoff, false, drift, r);
-                    BlockPos groundPos = BlockPos.containing(c.x, c.y - side, c.z);
+                    BlockPos groundPos = BlockPos.containing(c.x, c.y - (BogeyContact.WHEEL_DEPTH + 0.1) * side, c.z);
                     BlockState ground = sub.getLevel().getBlockState(groundPos);
                     if (!ground.isAir()) {
                         BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, ground);
@@ -134,7 +135,7 @@ public final class SableTrainParticles {
                             double uy = (0.15 + r.nextDouble() * 0.3) * side;
                             double uz = drift.z + (r.nextDouble() - 0.5) * 0.3;
                             emit(mc, sub, dust,
-                                    c.x + (r.nextDouble() - 0.5) * 0.9, c.y - 0.9 * side, c.z + (r.nextDouble() - 0.5) * 0.9,
+                                    c.x + (r.nextDouble() - 0.5) * 0.9, c.y - (BogeyContact.WHEEL_DEPTH - 0.1) * side, c.z + (r.nextDouble() - 0.5) * 0.9,
                                     ux, uy, uz);
                         }
                     }

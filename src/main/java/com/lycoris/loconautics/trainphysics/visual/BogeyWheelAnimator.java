@@ -1,6 +1,7 @@
 package com.lycoris.loconautics.trainphysics.visual;
 
 import com.lycoris.loconautics.LoconauticsConstants;
+import com.lycoris.loconautics.common.BogeyContact;
 import com.lycoris.loconautics.trainphysics.state.SableTrainClientRegistry;
 import com.lycoris.loconautics.trainphysics.wheels.WheelSlip;
 import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
@@ -179,7 +180,7 @@ public final class BogeyWheelAnimator {
         double along = vel.dot(a) * (BogeyRenderFrame.facesBackwards(be) ? -1.0 : 1.0);
 
         double velPerTick;
-        if (isGrounded(sub.getLevel(), cur, railSide(be))) {
+        if (BogeyContact.touches(sub.getLevel(), cur.x, cur.y, cur.z, railSide(be))) {
             velPerTick = along;
             DERAIL_VEL.put(be, along);
         } else {
@@ -191,25 +192,18 @@ public final class BogeyWheelAnimator {
         be.animate((float) (velPerTick * wheelSign(be)));
     }
 
-    private static boolean isGrounded(ClientLevel level, Vector3d worldPos, double side) {
-        return isGroundedAt(level, worldPos.x, worldPos.y, worldPos.z, side);
-    }
-
     public static double railSide(AbstractBogeyBlockEntity be) {
         BlockState state = be.getBlockState();
         return state.getBlock() instanceof AbstractBogeyBlock<?> bogey && bogey.isUpsideDown(state) ? -1.0 : 1.0;
     }
 
+    // the roller drum, its sample point is already at the drum
     public static boolean isGroundedAt(ClientLevel level, double x, double y, double z) {
-        return isGroundedAt(level, x, y, z, 1.0);
-    }
-
-    public static boolean isGroundedAt(ClientLevel level, double x, double y, double z, double side) {
         if (level == null) {
             return false;
         }
-        BlockPos foot = BlockPos.containing(x, y - 0.9 * side, z);
-        return hasCollision(level, foot) || hasCollision(level, side < 0.0 ? foot.above() : foot.below());
+        BlockPos foot = BlockPos.containing(x, y - 0.9, z);
+        return hasCollision(level, foot) || hasCollision(level, foot.below());
     }
 
     private static boolean hasCollision(ClientLevel level, BlockPos pos) {
