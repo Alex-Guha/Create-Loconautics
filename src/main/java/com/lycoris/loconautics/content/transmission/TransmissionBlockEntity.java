@@ -100,7 +100,14 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity implements Me
         if (targetRPM == 0f) return 0f;
 
         float sign = isReversed() ? -1f : 1f;
-        return sign * targetRPM / Math.abs(inputSpeed);
+        return sign * ratioWithoutOvershoot(targetRPM, Math.abs(inputSpeed));
+    }
+
+    private static float ratioWithoutOvershoot(float targetRPM, float inputSpeed) {
+        float ratio = targetRPM / inputSpeed;
+        // create loops if the round trip gains
+        while (inputSpeed * ratio * (1f / ratio) > inputSpeed) ratio = Math.nextDown(ratio);
+        return ratio;
     }
 
     @Override
