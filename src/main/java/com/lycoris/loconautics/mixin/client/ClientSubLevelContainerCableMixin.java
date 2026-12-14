@@ -13,7 +13,7 @@ public abstract class ClientSubLevelContainerCableMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void loconautics$tickCableInterpolation(CallbackInfo ci) {
-        ClientStrands.tickAll(
-                ((ClientSubLevelContainer) (Object) this).getInterpolation().getTickPointer());
+        ClientSubLevelContainer container = (ClientSubLevelContainer) (Object) this;
+        ClientStrands.tickAll(container.getLevel(), container.getInterpolation().getTickPointer());
     }
 }

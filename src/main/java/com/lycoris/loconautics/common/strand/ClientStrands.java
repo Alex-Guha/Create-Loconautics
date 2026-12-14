@@ -142,6 +142,18 @@ public final class ClientStrands {
         }
     }
 
+    // each world's sub level container has its own tick pointer, and with a portal mod the client ticks several worlds,
+    // so a strand advances only with the container of its own world
+    public static void tickAll(Level level, double interpolationTick) {
+        for (ClientStrands feature : ALL) {
+            for (Strand strand : feature.strands.values()) {
+                if (strand.dimension == null || strand.dimension.equals(level.dimension())) {
+                    strand.tickInterpolation(interpolationTick);
+                }
+            }
+        }
+    }
+
     public static void clearAll() {
         for (ClientStrands feature : ALL) {
             feature.clear();
