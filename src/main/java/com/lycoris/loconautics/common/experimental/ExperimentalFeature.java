@@ -34,8 +34,6 @@ public enum ExperimentalFeature {
     }),
     DIESELWORKS("dieselworks", () -> new ArrayList<>(SmallEngineBlocks.ENGINE_ITEMS.values().stream().map(DeferredHolder::get).toList())),
     INDUSTRIAL_FLUIDS("industrialFluids", () -> List.of(
-            LoconauticsRegistries.INDUSTRIAL_IRON_SHEET.get(),
-            LoconauticsRegistries.INDUSTRIAL_IRON_ROD.get(),
             IndustrialBlocks.PIPE_ITEM.get(),
             IndustrialBlocks.SMART_PIPE_ITEM.get(),
             IndustrialBlocks.PUMP_ITEM.get(),
