@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.lycoris.loconautics.LoconauticsConstants;
+import com.lycoris.loconautics.foundation.ColorOrder;
 
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceLocation;
@@ -40,7 +41,7 @@ public final class PaletteColors {
 
     public static PaletteColors load(ResourceManager manager) {
         Map<String, Color> colors = new LinkedHashMap<>();
-        for (Map.Entry<ResourceLocation, Resource> file : FILES.listMatchingResources(manager).entrySet()) {
+        for (Map.Entry<ResourceLocation, Resource> file : PaletteData.inPackOrder(manager, FILES)) {
             try (Reader reader = file.getValue().openAsReader()) {
                 JsonObject root = GsonHelper.parse(reader);
                 for (Map.Entry<String, JsonElement> entry : GsonHelper.getAsJsonObject(root, "colors").entrySet()) {
@@ -54,13 +55,16 @@ public final class PaletteColors {
     }
 
     private static void readColor(ResourceLocation file, String name, JsonElement value, Map<String, Color> colors) {
+        int[][] ramp = readRamp(file, name, value);
+        if (ramp != null) {
+            colors.put(name, new Color(name, ramp));
+        }
+    }
+
+    static int[][] readRamp(ResourceLocation file, String name, JsonElement value) {
         if (!NAME.matcher(name).matches()) {
             LoconauticsConstants.LOGGER.warn("[PaletteSwap] {} skipped color {}, names are lowercase letters, digits and underscores", file, name);
-            return;
-        }
-        if (colors.containsKey(name)) {
-            LoconauticsConstants.LOGGER.warn("[PaletteSwap] {} skipped color {}, already defined", file, name);
-            return;
+            return null;
         }
         JsonArray shades = GsonHelper.convertToJsonArray(value, name);
         int[][] ramp = new int[shades.size()][];
@@ -79,9 +83,9 @@ public final class PaletteColors {
         }
         if (!PaletteSwap.validRamp(ramp)) {
             LoconauticsConstants.LOGGER.warn("[PaletteSwap] {} skipped color {}, a ramp needs two shades or more, dark to light", file, name);
-            return;
+            return null;
         }
-        colors.put(name, new Color(name, ramp));
+        return ramp;
     }
 
     public Color get(String name) {
@@ -90,7 +94,7 @@ public final class PaletteColors {
 
     public List<Color> defaults() {
         List<Color> out = new ArrayList<>();
-        for (DyeColor dye : DyeColor.values()) {
+        for (DyeColor dye : ColorOrder.ORDER) {
             Color color = colors.get(dye.getSerializedName());
             if (color != null) {
                 out.add(color);

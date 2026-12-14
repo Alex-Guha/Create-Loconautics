@@ -1,3604 +1,732 @@
 {
-  "sources": [
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/barrel/red/body_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/barrel/{color}/body_atlas"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/combustion/red/engine",
-      "from": "red",
-      "target": "loconautics:block/combustion/{color}/engine"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/analogcontroller/red/body",
-      "from": "red",
-      "target": "loconautics:block/analogcontroller/{color}/body"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/analogcontroller/red/particle",
-      "from": "red",
-      "target": "loconautics:block/analogcontroller/{color}/particle"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/buffer/red/buffer",
-      "from": "red",
-      "target": "loconautics:block/buffer/{color}/buffer"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/hatch/red/socket",
-      "from": "red",
-      "target": "loconautics:block/hatch/{color}/socket",
-      "ignore": [
-        [
-          2,
-          25,
-          8,
-          1
-        ],
-        [
-          2,
-          29,
-          8,
-          1
-        ]
-      ],
-      "steps": true,
-      "ramps": {
-        "white": [
-          [
-            120,
-            117,
-            126
-          ],
-          [
-            130,
-            128,
-            135
-          ],
-          [
-            142,
-            142,
-            147
-          ],
-          [
-            149,
-            149,
-            155
-          ],
-          [
-            155,
-            157,
-            162
-          ],
-          [
-            162,
-            165,
-            170
-          ],
-          [
-            171,
-            172,
-            178
-          ],
-          [
-            181,
-            182,
-            186
-          ],
-          [
-            191,
-            192,
-            196
-          ],
-          [
-            202,
-            203,
-            205
-          ],
-          [
-            213,
-            213,
-            215
-          ],
-          [
-            233,
-            233,
-            233
-          ],
-          [
-            238,
-            238,
-            238
-          ],
-          [
-            246,
-            246,
-            246
-          ],
-          [
-            255,
-            255,
-            255
-          ]
-        ],
-        "light_gray": [
-          [
-            57,
-            64,
-            66
-          ],
-          [
-            66,
-            73,
-            75
-          ],
-          [
-            76,
-            84,
-            86
-          ],
-          [
-            86,
-            92,
-            95
-          ],
-          [
-            96,
-            100,
-            106
-          ],
-          [
-            107,
-            109,
-            116
-          ],
-          [
-            117,
-            117,
-            126
-          ],
-          [
-            124,
-            124,
-            131
-          ],
-          [
-            131,
-            131,
-            135
-          ],
-          [
-            139,
-            139,
-            140
-          ],
-          [
-            146,
-            146,
-            145
-          ],
-          [
-            161,
-            161,
-            155
-          ],
-          [
-            169,
-            169,
-            159
-          ],
-          [
-            191,
-            191,
-            180
-          ],
-          [
-            206,
-            206,
-            198
-          ]
-        ],
-        "gray": [
-          [
-            21,
-            21,
-            32
-          ],
-          [
-            25,
-            25,
-            36
-          ],
-          [
-            29,
-            29,
-            39
-          ],
-          [
-            37,
-            37,
-            47
-          ],
-          [
-            43,
-            43,
-            53
-          ],
-          [
-            50,
-            50,
-            59
-          ],
-          [
-            62,
-            62,
-            68
-          ],
-          [
-            68,
-            68,
-            75
-          ],
-          [
-            78,
-            78,
-            82
-          ],
-          [
-            91,
-            91,
-            92
-          ],
-          [
-            103,
-            103,
-            104
-          ],
-          [
-            128,
-            128,
-            128
-          ],
-          [
-            148,
-            145,
-            145
-          ],
-          [
-            174,
-            170,
-            170
-          ],
-          [
-            184,
-            177,
-            177
-          ]
-        ],
-        "black": [
-          [
-            14,
-            14,
-            15
-          ],
-          [
-            16,
-            17,
-            18
-          ],
-          [
-            19,
-            20,
-            21
-          ],
-          [
-            21,
-            22,
-            24
-          ],
-          [
-            26,
-            27,
-            29
-          ],
-          [
-            30,
-            31,
-            35
-          ],
-          [
-            35,
-            36,
-            41
-          ],
-          [
-            41,
-            43,
-            48
-          ],
-          [
-            47,
-            51,
-            53
-          ],
-          [
-            53,
-            59,
-            58
-          ],
-          [
-            58,
-            67,
-            64
-          ],
-          [
-            70,
-            83,
-            75
-          ],
-          [
-            74,
-            88,
-            79
-          ],
-          [
-            77,
-            91,
-            81
-          ],
-          [
-            89,
-            105,
-            91
-          ]
-        ],
-        "brown": [
-          [
-            24,
-            17,
-            7
-          ],
-          [
-            32,
-            21,
-            10
-          ],
-          [
-            35,
-            22,
-            10
-          ],
-          [
-            37,
-            24,
-            10
-          ],
-          [
-            40,
-            26,
-            12
-          ],
-          [
-            44,
-            27,
-            13
-          ],
-          [
-            49,
-            30,
-            14
-          ],
-          [
-            56,
-            34,
-            16
-          ],
-          [
-            59,
-            38,
-            17
-          ],
-          [
-            68,
-            46,
-            22
-          ],
-          [
-            76,
-            50,
-            24
-          ],
-          [
-            96,
-            64,
-            35
-          ],
-          [
-            112,
-            77,
-            40
-          ],
-          [
-            135,
-            95,
-            51
-          ],
-          [
-            158,
-            119,
-            67
-          ]
-        ],
-        "red": [
-          [
-            46,
-            37,
-            44
-          ],
-          [
-            51,
-            37,
-            45
-          ],
-          [
-            59,
-            39,
-            48
-          ],
-          [
-            71,
-            43,
-            51
-          ],
-          [
-            83,
-            40,
-            53
-          ],
-          [
-            95,
-            37,
-            54
-          ],
-          [
-            112,
-            40,
-            56
-          ],
-          [
-            128,
-            46,
-            60
-          ],
-          [
-            143,
-            52,
-            64
-          ],
-          [
-            157,
-            63,
-            69
-          ],
-          [
-            172,
-            82,
-            77
-          ],
-          [
-            193,
-            124,
-            101
-          ],
-          [
-            201,
-            145,
-            114
-          ],
-          [
-            212,
-            160,
-            131
-          ],
-          [
-            226,
-            182,
-            158
-          ]
-        ],
-        "orange": [
-          [
-            82,
-            0,
-            0
-          ],
-          [
-            109,
-            0,
-            0
-          ],
-          [
-            135,
-            0,
-            0
-          ],
-          [
-            163,
-            0,
-            0
-          ],
-          [
-            183,
-            9,
-            1
-          ],
-          [
-            207,
-            27,
-            1
-          ],
-          [
-            223,
-            48,
-            3
-          ],
-          [
-            238,
-            72,
-            24
-          ],
-          [
-            239,
-            92,
-            44
-          ],
-          [
-            243,
-            125,
-            77
-          ],
-          [
-            255,
-            147,
-            111
-          ],
-          [
-            255,
-            162,
-            135
-          ],
-          [
-            255,
-            171,
-            147
-          ],
-          [
-            253,
-            185,
-            166
-          ],
-          [
-            255,
-            208,
-            200
-          ]
-        ],
-        "yellow": [
-          [
-            106,
-            80,
-            45
-          ],
-          [
-            129,
-            90,
-            51
-          ],
-          [
-            138,
-            98,
-            54
-          ],
-          [
-            164,
-            116,
-            62
-          ],
-          [
-            176,
-            133,
-            62
-          ],
-          [
-            181,
-            142,
-            63
-          ],
-          [
-            185,
-            151,
-            69
-          ],
-          [
-            200,
-            167,
-            85
-          ],
-          [
-            201,
-            174,
-            90
-          ],
-          [
-            202,
-            186,
-            95
-          ],
-          [
-            213,
-            198,
-            117
-          ],
-          [
-            212,
-            208,
-            139
-          ],
-          [
-            215,
-            216,
-            159
-          ],
-          [
-            221,
-            223,
-            185
-          ],
-          [
-            226,
-            226,
-            202
-          ]
-        ],
-        "lime": [
-          [
-            15,
-            47,
-            32
-          ],
-          [
-            21,
-            56,
-            40
-          ],
-          [
-            28,
-            64,
-            47
-          ],
-          [
-            34,
-            73,
-            55
-          ],
-          [
-            43,
-            86,
-            57
-          ],
-          [
-            52,
-            95,
-            63
-          ],
-          [
-            63,
-            104,
-            69
-          ],
-          [
-            74,
-            115,
-            76
-          ],
-          [
-            84,
-            125,
-            83
-          ],
-          [
-            101,
-            140,
-            93
-          ],
-          [
-            114,
-            149,
-            101
-          ],
-          [
-            141,
-            170,
-            117
-          ],
-          [
-            148,
-            178,
-            116
-          ],
-          [
-            168,
-            191,
-            133
-          ],
-          [
-            200,
-            221,
-            168
-          ]
-        ],
-        "green": [
-          [
-            24,
-            17,
-            7
-          ],
-          [
-            28,
-            23,
-            9
-          ],
-          [
-            36,
-            29,
-            12
-          ],
-          [
-            38,
-            33,
-            16
-          ],
-          [
-            41,
-            37,
-            22
-          ],
-          [
-            44,
-            43,
-            26
-          ],
-          [
-            47,
-            47,
-            32
-          ],
-          [
-            50,
-            51,
-            37
-          ],
-          [
-            59,
-            59,
-            41
-          ],
-          [
-            71,
-            71,
-            46
-          ],
-          [
-            84,
-            83,
-            52
-          ],
-          [
-            109,
-            105,
-            63
-          ],
-          [
-            118,
-            114,
-            70
-          ],
-          [
-            128,
-            125,
-            75
-          ],
-          [
-            144,
-            139,
-            84
-          ]
-        ],
-        "cyan": [
-          [
-            0,
-            45,
-            71
-          ],
-          [
-            6,
-            50,
-            79
-          ],
-          [
-            9,
-            53,
-            92
-          ],
-          [
-            7,
-            62,
-            84
-          ],
-          [
-            15,
-            74,
-            83
-          ],
-          [
-            21,
-            84,
-            81
-          ],
-          [
-            26,
-            93,
-            79
-          ],
-          [
-            32,
-            101,
-            79
-          ],
-          [
-            38,
-            112,
-            88
-          ],
-          [
-            45,
-            123,
-            100
-          ],
-          [
-            51,
-            134,
-            112
-          ],
-          [
-            73,
-            169,
-            138
-          ],
-          [
-            73,
-            184,
-            148
-          ],
-          [
-            90,
-            204,
-            176
-          ],
-          [
-            116,
-            238,
-            212
-          ]
-        ],
-        "light_blue": [
-          [
-            3,
-            53,
-            86
-          ],
-          [
-            5,
-            65,
-            107
-          ],
-          [
-            6,
-            72,
-            118
-          ],
-          [
-            12,
-            83,
-            144
-          ],
-          [
-            21,
-            97,
-            176
-          ],
-          [
-            41,
-            124,
-            203
-          ],
-          [
-            40,
-            140,
-            208
-          ],
-          [
-            32,
-            156,
-            216
-          ],
-          [
-            39,
-            165,
-            224
-          ],
-          [
-            45,
-            182,
-            239
-          ],
-          [
-            71,
-            208,
-            243
-          ],
-          [
-            98,
-            228,
-            244
-          ],
-          [
-            124,
-            233,
-            251
-          ],
-          [
-            149,
-            244,
-            255
-          ],
-          [
-            172,
-            243,
-            255
-          ]
-        ],
-        "blue": [
-          [
-            41,
-            21,
-            49
-          ],
-          [
-            43,
-            24,
-            56
-          ],
-          [
-            42,
-            31,
-            62
-          ],
-          [
-            44,
-            37,
-            69
-          ],
-          [
-            42,
-            45,
-            75
-          ],
-          [
-            48,
-            57,
-            82
-          ],
-          [
-            56,
-            66,
-            94
-          ],
-          [
-            63,
-            74,
-            105
-          ],
-          [
-            72,
-            87,
-            118
-          ],
-          [
-            82,
-            102,
-            131
-          ],
-          [
-            92,
-            117,
-            144
-          ],
-          [
-            105,
-            146,
-            173
-          ],
-          [
-            109,
-            159,
-            187
-          ],
-          [
-            114,
-            172,
-            200
-          ],
-          [
-            131,
-            188,
-            213
-          ]
-        ],
-        "purple": [
-          [
-            51,
-            0,
-            71
-          ],
-          [
-            49,
-            6,
-            79
-          ],
-          [
-            39,
-            9,
-            92
-          ],
-          [
-            36,
-            19,
-            98
-          ],
-          [
-            42,
-            27,
-            103
-          ],
-          [
-            53,
-            33,
-            120
-          ],
-          [
-            74,
-            42,
-            131
-          ],
-          [
-            87,
-            56,
-            147
-          ],
-          [
-            109,
-            76,
-            171
-          ],
-          [
-            129,
-            97,
-            188
-          ],
-          [
-            165,
-            112,
-            223
-          ],
-          [
-            221,
-            127,
-            243
-          ],
-          [
-            239,
-            160,
-            218
-          ],
-          [
-            255,
-            190,
-            233
-          ],
-          [
-            251,
-            222,
-            236
-          ]
-        ],
-        "magenta": [
-          [
-            51,
-            17,
-            38
-          ],
-          [
-            64,
-            13,
-            40
-          ],
-          [
-            76,
-            9,
-            44
-          ],
-          [
-            88,
-            5,
-            47
-          ],
-          [
-            102,
-            0,
-            50
-          ],
-          [
-            115,
-            8,
-            58
-          ],
-          [
-            134,
-            21,
-            72
-          ],
-          [
-            154,
-            33,
-            86
-          ],
-          [
-            173,
-            46,
-            99
-          ],
-          [
-            193,
-            58,
-            113
-          ],
-          [
-            213,
-            71,
-            126
-          ],
-          [
-            236,
-            87,
-            144
-          ],
-          [
-            240,
-            91,
-            148
-          ],
-          [
-            248,
-            104,
-            159
-          ],
-          [
-            255,
-            124,
-            174
-          ]
-        ],
-        "pink": [
-          [
-            164,
-            77,
-            71
-          ],
-          [
-            177,
-            95,
-            89
-          ],
-          [
-            187,
-            109,
-            104
-          ],
-          [
-            195,
-            123,
-            118
-          ],
-          [
-            205,
-            133,
-            128
-          ],
-          [
-            221,
-            157,
-            151
-          ],
-          [
-            225,
-            168,
-            161
-          ],
-          [
-            230,
-            179,
-            173
-          ],
-          [
-            231,
-            186,
-            180
-          ],
-          [
-            231,
-            194,
-            187
-          ],
-          [
-            231,
-            202,
-            197
-          ],
-          [
-            246,
-            226,
-            223
-          ],
-          [
-            246,
-            231,
-            228
-          ],
-          [
-            249,
-            235,
-            233
-          ],
-          [
-            255,
-            248,
-            247
-          ]
-        ]
-      }
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/dashboard/red",
-      "from": "red",
-      "target": "loconautics:block/dashboard/{color}"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/headlight/red/small",
-      "from": "red",
-      "target": "loconautics:block/headlight/{color}/small"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/headlight/red/medium",
-      "from": "red",
-      "target": "loconautics:block/headlight/{color}/medium"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/headlight/red/big",
-      "from": "red",
-      "target": "loconautics:block/headlight/{color}/big"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/headlight/red/double",
-      "from": "red",
-      "target": "loconautics:block/headlight/{color}/double"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:item/conductors_hat/red",
-      "from": "red",
-      "target": "loconautics:item/conductors_hat/{color}"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/barrel/red/body_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/barrel/{color}/body_atlas",
-      "colors": [
-        "industrial"
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/barrel/red/body_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/barrel/{color}/body_atlas",
-      "colors": [
-        "andesite",
-        "brass",
-        "copper",
-        "zinc"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/barrel/red/shell_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/barrel/{color}/shell_atlas",
-      "ignore": [
-        [
-          0,
-          0,
-          256,
-          36
-        ],
-        [
-          0,
-          36,
-          128,
-          70
-        ]
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/barrel/red/shell_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/barrel/{color}/shell_atlas",
-      "ignore": [
-        [
-          0,
-          0,
-          256,
-          36
-        ],
-        [
-          0,
-          36,
-          128,
-          70
-        ]
-      ],
-      "colors": [
-        "industrial"
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/barrel/red/shell_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/barrel/{color}/shell_atlas",
-      "ignore": [
-        [
-          0,
-          0,
-          256,
-          36
-        ],
-        [
-          0,
-          36,
-          128,
-          70
-        ]
-      ],
-      "colors": [
-        "andesite",
-        "brass",
-        "copper",
-        "zinc"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/firebox/red/body_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/firebox/{color}/body_atlas",
-      "ignore": [
-        [
-          47,
-          34,
-          27,
-          30
-        ]
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/firebox/red/body_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/firebox/{color}/body_atlas",
-      "ignore": [
-        [
-          47,
-          34,
-          27,
-          30
-        ]
-      ],
-      "colors": [
-        "industrial"
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/firebox/red/body_atlas",
-      "from": "red",
-      "target": "loconautics:block/boiler/firebox/{color}/body_atlas",
-      "ignore": [
-        [
-          47,
-          34,
-          27,
-          30
-        ]
-      ],
-      "colors": [
-        "andesite",
-        "brass",
-        "copper",
-        "zinc"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/block/boltedcasing/red/casing",
-      "from": "red",
-      "target": "loconautics:block/block/boltedcasing/{color}/casing"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/block/boltedcasing/red/casing_connected",
-      "from": "red",
-      "target": "loconautics:block/block/boltedcasing/{color}/casing_connected"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/block/boltedcasing/red/cogwheel_side",
-      "from": "red",
-      "target": "loconautics:block/block/boltedcasing/{color}/cogwheel_side"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/block/boltedcasing/red/cogwheel_side_connected",
-      "from": "red",
-      "target": "loconautics:block/block/boltedcasing/{color}/cogwheel_side_connected"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/block/boltedcasing/red/pipe",
-      "from": "red",
-      "target": "loconautics:block/block/boltedcasing/{color}/pipe",
-      "ignore": [
-        [
-          3,
-          3,
-          10,
-          10
-        ]
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/block/boltedcasing/red/opening",
-      "from": "red",
-      "target": "loconautics:block/block/boltedcasing/{color}/opening"
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/piston",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/piston",
-      "colors": [
-        "brown",
-        "orange",
-        "yellow",
-        "lime",
-        "green",
-        "cyan",
-        "light_blue",
-        "blue",
-        "purple",
-        "magenta",
-        "pink"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ramps": {
-        "brown": [
-          [
-            74,
-            53,
-            42
-          ],
-          [
-            92,
-            66,
-            52
-          ],
-          [
-            111,
-            81,
-            64
-          ],
-          [
-            127,
-            92,
-            72
-          ],
-          [
-            141,
-            103,
-            82
-          ],
-          [
-            161,
-            118,
-            93
-          ],
-          [
-            168,
-            130,
-            107
-          ],
-          [
-            174,
-            142,
-            122
-          ],
-          [
-            179,
-            153,
-            137
-          ]
-        ],
-        "red": [
-          [
-            93,
-            33,
-            48
-          ],
-          [
-            112,
-            41,
-            54
-          ],
-          [
-            132,
-            50,
-            61
-          ],
-          [
-            147,
-            56,
-            67
-          ],
-          [
-            164,
-            62,
-            72
-          ],
-          [
-            184,
-            72,
-            80
-          ],
-          [
-            191,
-            89,
-            96
-          ],
-          [
-            197,
-            110,
-            114
-          ],
-          [
-            204,
-            130,
-            130
-          ]
-        ],
-        "orange": [
-          [
-            108,
-            61,
-            40
-          ],
-          [
-            128,
-            76,
-            45
-          ],
-          [
-            149,
-            90,
-            50
-          ],
-          [
-            165,
-            102,
-            54
-          ],
-          [
-            181,
-            113,
-            59
-          ],
-          [
-            201,
-            127,
-            65
-          ],
-          [
-            209,
-            142,
-            83
-          ],
-          [
-            216,
-            158,
-            105
-          ],
-          [
-            222,
-            174,
-            124
-          ]
-        ],
-        "yellow": [
-          [
-            114,
-            84,
-            41
-          ],
-          [
-            137,
-            105,
-            48
-          ],
-          [
-            159,
-            125,
-            56
-          ],
-          [
-            176,
-            141,
-            62
-          ],
-          [
-            194,
-            156,
-            68
-          ],
-          [
-            215,
-            176,
-            77
-          ],
-          [
-            224,
-            189,
-            96
-          ],
-          [
-            232,
-            203,
-            117
-          ],
-          [
-            239,
-            216,
-            137
-          ]
-        ],
-        "lime": [
-          [
-            61,
-            106,
-            41
-          ],
-          [
-            72,
-            123,
-            47
-          ],
-          [
-            84,
-            142,
-            54
-          ],
-          [
-            94,
-            156,
-            60
-          ],
-          [
-            103,
-            171,
-            65
-          ],
-          [
-            115,
-            190,
-            73
-          ],
-          [
-            129,
-            196,
-            90
-          ],
-          [
-            144,
-            201,
-            111
-          ],
-          [
-            158,
-            205,
-            129
-          ]
-        ],
-        "green": [
-          [
-            27,
-            77,
-            44
-          ],
-          [
-            32,
-            93,
-            52
-          ],
-          [
-            39,
-            111,
-            62
-          ],
-          [
-            44,
-            125,
-            69
-          ],
-          [
-            48,
-            140,
-            77
-          ],
-          [
-            55,
-            158,
-            88
-          ],
-          [
-            73,
-            164,
-            101
-          ],
-          [
-            94,
-            168,
-            116
-          ],
-          [
-            113,
-            172,
-            130
-          ]
-        ],
-        "cyan": [
-          [
-            19,
-            79,
-            84
-          ],
-          [
-            25,
-            99,
-            104
-          ],
-          [
-            32,
-            120,
-            124
-          ],
-          [
-            37,
-            137,
-            140
-          ],
-          [
-            42,
-            154,
-            156
-          ],
-          [
-            49,
-            175,
-            177
-          ],
-          [
-            69,
-            183,
-            184
-          ],
-          [
-            93,
-            190,
-            191
-          ],
-          [
-            116,
-            197,
-            197
-          ]
-        ],
-        "light_blue": [
-          [
-            49,
-            90,
-            102
-          ],
-          [
-            58,
-            110,
-            123
-          ],
-          [
-            68,
-            130,
-            144
-          ],
-          [
-            76,
-            146,
-            160
-          ],
-          [
-            84,
-            162,
-            177
-          ],
-          [
-            94,
-            182,
-            197
-          ],
-          [
-            111,
-            192,
-            206
-          ],
-          [
-            130,
-            201,
-            212
-          ],
-          [
-            147,
-            210,
-            219
-          ]
-        ],
-        "blue": [
-          [
-            46,
-            54,
-            91
-          ],
-          [
-            53,
-            66,
-            112
-          ],
-          [
-            60,
-            80,
-            133
-          ],
-          [
-            66,
-            91,
-            149
-          ],
-          [
-            72,
-            102,
-            166
-          ],
-          [
-            81,
-            116,
-            187
-          ],
-          [
-            97,
-            130,
-            195
-          ],
-          [
-            115,
-            146,
-            201
-          ],
-          [
-            132,
-            161,
-            208
-          ]
-        ],
-        "purple": [
-          [
-            96,
-            42,
-            108
-          ],
-          [
-            111,
-            53,
-            125
-          ],
-          [
-            127,
-            64,
-            144
-          ],
-          [
-            140,
-            72,
-            159
-          ],
-          [
-            153,
-            81,
-            175
-          ],
-          [
-            170,
-            92,
-            193
-          ],
-          [
-            179,
-            110,
-            200
-          ],
-          [
-            187,
-            130,
-            205
-          ],
-          [
-            194,
-            148,
-            211
-          ]
-        ],
-        "magenta": [
-          [
-            116,
-            57,
-            95
-          ],
-          [
-            137,
-            68,
-            113
-          ],
-          [
-            157,
-            80,
-            131
-          ],
-          [
-            173,
-            88,
-            146
-          ],
-          [
-            190,
-            97,
-            161
-          ],
-          [
-            210,
-            108,
-            179
-          ],
-          [
-            218,
-            124,
-            190
-          ],
-          [
-            224,
-            143,
-            200
-          ],
-          [
-            230,
-            160,
-            210
-          ]
-        ],
-        "pink": [
-          [
-            145,
-            79,
-            100
-          ],
-          [
-            163,
-            97,
-            116
-          ],
-          [
-            182,
-            115,
-            133
-          ],
-          [
-            197,
-            128,
-            146
-          ],
-          [
-            212,
-            142,
-            159
-          ],
-          [
-            231,
-            158,
-            176
-          ],
-          [
-            238,
-            174,
-            189
-          ],
-          [
-            243,
-            191,
-            202
-          ],
-          [
-            248,
-            206,
-            214
-          ]
-        ]
-      }
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/piston",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/piston",
-      "colors": [
-        "white",
-        "light_gray",
-        "gray",
-        "black"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ramps": {
-        "red": [
-          [
-            93,
-            33,
-            48
-          ],
-          [
-            112,
-            41,
-            54
-          ],
-          [
-            132,
-            50,
-            61
-          ],
-          [
-            147,
-            56,
-            67
-          ],
-          [
-            164,
-            62,
-            72
-          ],
-          [
-            184,
-            72,
-            80
-          ],
-          [
-            191,
-            89,
-            96
-          ],
-          [
-            197,
-            110,
-            114
-          ],
-          [
-            204,
-            130,
-            130
-          ]
-        ]
-      }
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/piston",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/piston",
-      "colors": [
-        "andesite",
-        "brass",
-        "copper",
-        "zinc"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/chassis",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/chassis",
-      "colors": [
-        "brown",
-        "orange",
-        "yellow",
-        "lime",
-        "green",
-        "cyan",
-        "light_blue",
-        "blue",
-        "purple",
-        "magenta",
-        "pink"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ramps": {
-        "brown": [
-          [
-            74,
-            53,
-            42
-          ],
-          [
-            92,
-            66,
-            52
-          ],
-          [
-            111,
-            81,
-            64
-          ],
-          [
-            127,
-            92,
-            72
-          ],
-          [
-            141,
-            103,
-            82
-          ],
-          [
-            161,
-            118,
-            93
-          ],
-          [
-            168,
-            130,
-            107
-          ],
-          [
-            174,
-            142,
-            122
-          ],
-          [
-            179,
-            153,
-            137
-          ]
-        ],
-        "red": [
-          [
-            93,
-            33,
-            48
-          ],
-          [
-            112,
-            41,
-            54
-          ],
-          [
-            132,
-            50,
-            61
-          ],
-          [
-            147,
-            56,
-            67
-          ],
-          [
-            164,
-            62,
-            72
-          ],
-          [
-            184,
-            72,
-            80
-          ],
-          [
-            191,
-            89,
-            96
-          ],
-          [
-            197,
-            110,
-            114
-          ],
-          [
-            204,
-            130,
-            130
-          ]
-        ],
-        "orange": [
-          [
-            108,
-            61,
-            40
-          ],
-          [
-            128,
-            76,
-            45
-          ],
-          [
-            149,
-            90,
-            50
-          ],
-          [
-            165,
-            102,
-            54
-          ],
-          [
-            181,
-            113,
-            59
-          ],
-          [
-            201,
-            127,
-            65
-          ],
-          [
-            209,
-            142,
-            83
-          ],
-          [
-            216,
-            158,
-            105
-          ],
-          [
-            222,
-            174,
-            124
-          ]
-        ],
-        "yellow": [
-          [
-            114,
-            84,
-            41
-          ],
-          [
-            137,
-            105,
-            48
-          ],
-          [
-            159,
-            125,
-            56
-          ],
-          [
-            176,
-            141,
-            62
-          ],
-          [
-            194,
-            156,
-            68
-          ],
-          [
-            215,
-            176,
-            77
-          ],
-          [
-            224,
-            189,
-            96
-          ],
-          [
-            232,
-            203,
-            117
-          ],
-          [
-            239,
-            216,
-            137
-          ]
-        ],
-        "lime": [
-          [
-            61,
-            106,
-            41
-          ],
-          [
-            72,
-            123,
-            47
-          ],
-          [
-            84,
-            142,
-            54
-          ],
-          [
-            94,
-            156,
-            60
-          ],
-          [
-            103,
-            171,
-            65
-          ],
-          [
-            115,
-            190,
-            73
-          ],
-          [
-            129,
-            196,
-            90
-          ],
-          [
-            144,
-            201,
-            111
-          ],
-          [
-            158,
-            205,
-            129
-          ]
-        ],
-        "green": [
-          [
-            27,
-            77,
-            44
-          ],
-          [
-            32,
-            93,
-            52
-          ],
-          [
-            39,
-            111,
-            62
-          ],
-          [
-            44,
-            125,
-            69
-          ],
-          [
-            48,
-            140,
-            77
-          ],
-          [
-            55,
-            158,
-            88
-          ],
-          [
-            73,
-            164,
-            101
-          ],
-          [
-            94,
-            168,
-            116
-          ],
-          [
-            113,
-            172,
-            130
-          ]
-        ],
-        "cyan": [
-          [
-            19,
-            79,
-            84
-          ],
-          [
-            25,
-            99,
-            104
-          ],
-          [
-            32,
-            120,
-            124
-          ],
-          [
-            37,
-            137,
-            140
-          ],
-          [
-            42,
-            154,
-            156
-          ],
-          [
-            49,
-            175,
-            177
-          ],
-          [
-            69,
-            183,
-            184
-          ],
-          [
-            93,
-            190,
-            191
-          ],
-          [
-            116,
-            197,
-            197
-          ]
-        ],
-        "light_blue": [
-          [
-            49,
-            90,
-            102
-          ],
-          [
-            58,
-            110,
-            123
-          ],
-          [
-            68,
-            130,
-            144
-          ],
-          [
-            76,
-            146,
-            160
-          ],
-          [
-            84,
-            162,
-            177
-          ],
-          [
-            94,
-            182,
-            197
-          ],
-          [
-            111,
-            192,
-            206
-          ],
-          [
-            130,
-            201,
-            212
-          ],
-          [
-            147,
-            210,
-            219
-          ]
-        ],
-        "blue": [
-          [
-            46,
-            54,
-            91
-          ],
-          [
-            53,
-            66,
-            112
-          ],
-          [
-            60,
-            80,
-            133
-          ],
-          [
-            66,
-            91,
-            149
-          ],
-          [
-            72,
-            102,
-            166
-          ],
-          [
-            81,
-            116,
-            187
-          ],
-          [
-            97,
-            130,
-            195
-          ],
-          [
-            115,
-            146,
-            201
-          ],
-          [
-            132,
-            161,
-            208
-          ]
-        ],
-        "purple": [
-          [
-            96,
-            42,
-            108
-          ],
-          [
-            111,
-            53,
-            125
-          ],
-          [
-            127,
-            64,
-            144
-          ],
-          [
-            140,
-            72,
-            159
-          ],
-          [
-            153,
-            81,
-            175
-          ],
-          [
-            170,
-            92,
-            193
-          ],
-          [
-            179,
-            110,
-            200
-          ],
-          [
-            187,
-            130,
-            205
-          ],
-          [
-            194,
-            148,
-            211
-          ]
-        ],
-        "magenta": [
-          [
-            116,
-            57,
-            95
-          ],
-          [
-            137,
-            68,
-            113
-          ],
-          [
-            157,
-            80,
-            131
-          ],
-          [
-            173,
-            88,
-            146
-          ],
-          [
-            190,
-            97,
-            161
-          ],
-          [
-            210,
-            108,
-            179
-          ],
-          [
-            218,
-            124,
-            190
-          ],
-          [
-            224,
-            143,
-            200
-          ],
-          [
-            230,
-            160,
-            210
-          ]
-        ],
-        "pink": [
-          [
-            145,
-            79,
-            100
-          ],
-          [
-            163,
-            97,
-            116
-          ],
-          [
-            182,
-            115,
-            133
-          ],
-          [
-            197,
-            128,
-            146
-          ],
-          [
-            212,
-            142,
-            159
-          ],
-          [
-            231,
-            158,
-            176
-          ],
-          [
-            238,
-            174,
-            189
-          ],
-          [
-            243,
-            191,
-            202
-          ],
-          [
-            248,
-            206,
-            214
-          ]
-        ]
-      }
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/chassis",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/chassis",
-      "colors": [
-        "white",
-        "light_gray",
-        "gray",
-        "black"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ramps": {
-        "red": [
-          [
-            93,
-            33,
-            48
-          ],
-          [
-            112,
-            41,
-            54
-          ],
-          [
-            132,
-            50,
-            61
-          ],
-          [
-            147,
-            56,
-            67
-          ],
-          [
-            164,
-            62,
-            72
-          ],
-          [
-            184,
-            72,
-            80
-          ],
-          [
-            191,
-            89,
-            96
-          ],
-          [
-            197,
-            110,
-            114
-          ],
-          [
-            204,
-            130,
-            130
-          ]
-        ]
-      }
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/chassis",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/chassis",
-      "colors": [
-        "andesite",
-        "brass",
-        "copper",
-        "zinc"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/wheel",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/wheel",
-      "colors": [
-        "brown",
-        "orange",
-        "yellow",
-        "lime",
-        "green",
-        "cyan",
-        "light_blue",
-        "blue",
-        "purple",
-        "magenta",
-        "pink"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ramps": {
-        "brown": [
-          [
-            74,
-            53,
-            42
-          ],
-          [
-            92,
-            66,
-            52
-          ],
-          [
-            111,
-            81,
-            64
-          ],
-          [
-            127,
-            92,
-            72
-          ],
-          [
-            141,
-            103,
-            82
-          ],
-          [
-            161,
-            118,
-            93
-          ],
-          [
-            168,
-            130,
-            107
-          ],
-          [
-            174,
-            142,
-            122
-          ],
-          [
-            179,
-            153,
-            137
-          ]
-        ],
-        "red": [
-          [
-            93,
-            33,
-            48
-          ],
-          [
-            112,
-            41,
-            54
-          ],
-          [
-            132,
-            50,
-            61
-          ],
-          [
-            147,
-            56,
-            67
-          ],
-          [
-            164,
-            62,
-            72
-          ],
-          [
-            184,
-            72,
-            80
-          ],
-          [
-            191,
-            89,
-            96
-          ],
-          [
-            197,
-            110,
-            114
-          ],
-          [
-            204,
-            130,
-            130
-          ]
-        ],
-        "orange": [
-          [
-            108,
-            61,
-            40
-          ],
-          [
-            128,
-            76,
-            45
-          ],
-          [
-            149,
-            90,
-            50
-          ],
-          [
-            165,
-            102,
-            54
-          ],
-          [
-            181,
-            113,
-            59
-          ],
-          [
-            201,
-            127,
-            65
-          ],
-          [
-            209,
-            142,
-            83
-          ],
-          [
-            216,
-            158,
-            105
-          ],
-          [
-            222,
-            174,
-            124
-          ]
-        ],
-        "yellow": [
-          [
-            114,
-            84,
-            41
-          ],
-          [
-            137,
-            105,
-            48
-          ],
-          [
-            159,
-            125,
-            56
-          ],
-          [
-            176,
-            141,
-            62
-          ],
-          [
-            194,
-            156,
-            68
-          ],
-          [
-            215,
-            176,
-            77
-          ],
-          [
-            224,
-            189,
-            96
-          ],
-          [
-            232,
-            203,
-            117
-          ],
-          [
-            239,
-            216,
-            137
-          ]
-        ],
-        "lime": [
-          [
-            61,
-            106,
-            41
-          ],
-          [
-            72,
-            123,
-            47
-          ],
-          [
-            84,
-            142,
-            54
-          ],
-          [
-            94,
-            156,
-            60
-          ],
-          [
-            103,
-            171,
-            65
-          ],
-          [
-            115,
-            190,
-            73
-          ],
-          [
-            129,
-            196,
-            90
-          ],
-          [
-            144,
-            201,
-            111
-          ],
-          [
-            158,
-            205,
-            129
-          ]
-        ],
-        "green": [
-          [
-            27,
-            77,
-            44
-          ],
-          [
-            32,
-            93,
-            52
-          ],
-          [
-            39,
-            111,
-            62
-          ],
-          [
-            44,
-            125,
-            69
-          ],
-          [
-            48,
-            140,
-            77
-          ],
-          [
-            55,
-            158,
-            88
-          ],
-          [
-            73,
-            164,
-            101
-          ],
-          [
-            94,
-            168,
-            116
-          ],
-          [
-            113,
-            172,
-            130
-          ]
-        ],
-        "cyan": [
-          [
-            19,
-            79,
-            84
-          ],
-          [
-            25,
-            99,
-            104
-          ],
-          [
-            32,
-            120,
-            124
-          ],
-          [
-            37,
-            137,
-            140
-          ],
-          [
-            42,
-            154,
-            156
-          ],
-          [
-            49,
-            175,
-            177
-          ],
-          [
-            69,
-            183,
-            184
-          ],
-          [
-            93,
-            190,
-            191
-          ],
-          [
-            116,
-            197,
-            197
-          ]
-        ],
-        "light_blue": [
-          [
-            49,
-            90,
-            102
-          ],
-          [
-            58,
-            110,
-            123
-          ],
-          [
-            68,
-            130,
-            144
-          ],
-          [
-            76,
-            146,
-            160
-          ],
-          [
-            84,
-            162,
-            177
-          ],
-          [
-            94,
-            182,
-            197
-          ],
-          [
-            111,
-            192,
-            206
-          ],
-          [
-            130,
-            201,
-            212
-          ],
-          [
-            147,
-            210,
-            219
-          ]
-        ],
-        "blue": [
-          [
-            46,
-            54,
-            91
-          ],
-          [
-            53,
-            66,
-            112
-          ],
-          [
-            60,
-            80,
-            133
-          ],
-          [
-            66,
-            91,
-            149
-          ],
-          [
-            72,
-            102,
-            166
-          ],
-          [
-            81,
-            116,
-            187
-          ],
-          [
-            97,
-            130,
-            195
-          ],
-          [
-            115,
-            146,
-            201
-          ],
-          [
-            132,
-            161,
-            208
-          ]
-        ],
-        "purple": [
-          [
-            96,
-            42,
-            108
-          ],
-          [
-            111,
-            53,
-            125
-          ],
-          [
-            127,
-            64,
-            144
-          ],
-          [
-            140,
-            72,
-            159
-          ],
-          [
-            153,
-            81,
-            175
-          ],
-          [
-            170,
-            92,
-            193
-          ],
-          [
-            179,
-            110,
-            200
-          ],
-          [
-            187,
-            130,
-            205
-          ],
-          [
-            194,
-            148,
-            211
-          ]
-        ],
-        "magenta": [
-          [
-            116,
-            57,
-            95
-          ],
-          [
-            137,
-            68,
-            113
-          ],
-          [
-            157,
-            80,
-            131
-          ],
-          [
-            173,
-            88,
-            146
-          ],
-          [
-            190,
-            97,
-            161
-          ],
-          [
-            210,
-            108,
-            179
-          ],
-          [
-            218,
-            124,
-            190
-          ],
-          [
-            224,
-            143,
-            200
-          ],
-          [
-            230,
-            160,
-            210
-          ]
-        ],
-        "pink": [
-          [
-            145,
-            79,
-            100
-          ],
-          [
-            163,
-            97,
-            116
-          ],
-          [
-            182,
-            115,
-            133
-          ],
-          [
-            197,
-            128,
-            146
-          ],
-          [
-            212,
-            142,
-            159
-          ],
-          [
-            231,
-            158,
-            176
-          ],
-          [
-            238,
-            174,
-            189
-          ],
-          [
-            243,
-            191,
-            202
-          ],
-          [
-            248,
-            206,
-            214
-          ]
-        ]
-      },
-      "ignore": [
-        [
-          1,
-          2,
-          12,
-          13
-        ],
-        [
-          1,
-          18,
-          10,
-          7
-        ],
-        [
-          1,
-          25,
-          3,
-          2
-        ],
-        [
-          8,
-          25,
-          3,
-          2
-        ],
-        [
-          1,
-          27,
-          10,
-          2
-        ]
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/wheel",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/wheel",
-      "colors": [
-        "white",
-        "light_gray",
-        "gray",
-        "black"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ramps": {
-        "red": [
-          [
-            93,
-            33,
-            48
-          ],
-          [
-            112,
-            41,
-            54
-          ],
-          [
-            132,
-            50,
-            61
-          ],
-          [
-            147,
-            56,
-            67
-          ],
-          [
-            164,
-            62,
-            72
-          ],
-          [
-            184,
-            72,
-            80
-          ],
-          [
-            191,
-            89,
-            96
-          ],
-          [
-            197,
-            110,
-            114
-          ],
-          [
-            204,
-            130,
-            130
-          ]
-        ]
-      },
-      "ignore": [
-        [
-          1,
-          2,
-          12,
-          13
-        ],
-        [
-          1,
-          18,
-          10,
-          7
-        ],
-        [
-          1,
-          25,
-          3,
-          2
-        ],
-        [
-          8,
-          25,
-          3,
-          2
-        ],
-        [
-          1,
-          27,
-          10,
-          2
-        ]
-      ]
-    },
-    {
-      "type": "loconautics:palette_swap",
-      "source": "loconautics:block/boiler/bogey/gear/red/wheel",
-      "from": "red",
-      "target": "loconautics:block/boiler/bogey/gear/{color}/wheel",
-      "colors": [
-        "andesite",
-        "brass",
-        "copper",
-        "zinc"
-      ],
-      "keep": 0.0,
-      "gamma": 1.4,
-      "ignore": [
-        [
-          1,
-          2,
-          12,
-          13
-        ],
-        [
-          1,
-          18,
-          10,
-          7
-        ],
-        [
-          1,
-          25,
-          3,
-          2
-        ],
-        [
-          8,
-          25,
-          3,
-          2
-        ],
-        [
-          1,
-          27,
-          10,
-          2
-        ]
-      ]
-    }
-  ]
+    "sources": [
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/boiler/barrel/red/body_atlas", "from": "red", "target": "loconautics:block/boiler/barrel/{color}/body_atlas"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/combustion/red/engine", "from": "red", "target": "loconautics:block/combustion/{color}/engine"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/analogcontroller/red/body", "from": "red", "target": "loconautics:block/analogcontroller/{color}/body"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/analogcontroller/red/particle", "from": "red", "target": "loconautics:block/analogcontroller/{color}/particle"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/buffer/red/buffer", "from": "red", "target": "loconautics:block/buffer/{color}/buffer"},
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/hatch/red/socket",
+            "from": "red",
+            "target": "loconautics:block/hatch/{color}/socket",
+            "material": "satin",
+            "ignore": [
+                [2, 25, 8, 1],
+                [2, 29, 8, 1]
+            ],
+            "ramps": {
+                "red": [
+                    [46, 37, 44],
+                    [51, 37, 45],
+                    [59, 39, 48],
+                    [71, 43, 51],
+                    [83, 40, 53],
+                    [95, 37, 54],
+                    [112, 40, 56],
+                    [128, 46, 60],
+                    [143, 52, 64],
+                    [157, 63, 69],
+                    [172, 82, 77],
+                    [193, 124, 101],
+                    [201, 145, 114],
+                    [212, 160, 131],
+                    [226, 182, 158]
+                ]
+            }
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/hatch/red/socket",
+            "from": "red",
+            "target": "loconautics:block/hatch/{color}/socket",
+            "colors": ["industrial"],
+            "material": "satin",
+            "ignore": [
+                [2, 25, 8, 1],
+                [2, 29, 8, 1]
+            ],
+            "ramps": {
+                "red": [
+                    [46, 37, 44],
+                    [51, 37, 45],
+                    [59, 39, 48],
+                    [71, 43, 51],
+                    [83, 40, 53],
+                    [95, 37, 54],
+                    [112, 40, 56],
+                    [128, 46, 60],
+                    [143, 52, 64],
+                    [157, 63, 69],
+                    [172, 82, 77],
+                    [193, 124, 101],
+                    [201, 145, 114],
+                    [212, 160, 131],
+                    [226, 182, 158]
+                ]
+            }
+        },
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/dashboard/red", "from": "red", "target": "loconautics:block/dashboard/{color}"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/headlight/red/small", "from": "red", "target": "loconautics:block/headlight/{color}/small"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/headlight/red/medium", "from": "red", "target": "loconautics:block/headlight/{color}/medium"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/headlight/red/big", "from": "red", "target": "loconautics:block/headlight/{color}/big"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/headlight/red/double", "from": "red", "target": "loconautics:block/headlight/{color}/double"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:item/conductors_hat/red", "from": "red", "target": "loconautics:item/conductors_hat/{color}"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/boiler/barrel/red/body_atlas", "from": "red", "target": "loconautics:block/boiler/barrel/{color}/body_atlas", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/boiler/barrel/red/body_atlas", "from": "red", "target": "loconautics:block/boiler/barrel/{color}/body_atlas", "colors": ["andesite", "brass", "copper", "zinc"], "keep": 0.0, "gamma": 1.4},
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/barrel/red/shell_atlas",
+            "from": "red",
+            "target": "loconautics:block/boiler/barrel/{color}/shell_atlas",
+            "ignore": [
+                [0, 0, 256, 36],
+                [0, 36, 128, 70]
+            ]
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/barrel/red/shell_atlas",
+            "from": "red",
+            "target": "loconautics:block/boiler/barrel/{color}/shell_atlas",
+            "ignore": [
+                [0, 0, 256, 36],
+                [0, 36, 128, 70]
+            ],
+            "colors": ["industrial"]
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/barrel/red/shell_atlas",
+            "from": "red",
+            "target": "loconautics:block/boiler/barrel/{color}/shell_atlas",
+            "ignore": [
+                [0, 0, 256, 36],
+                [0, 36, 128, 70]
+            ],
+            "colors": ["andesite", "brass", "copper", "zinc"],
+            "keep": 0.0,
+            "gamma": 1.4
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/firebox/red/body_atlas",
+            "from": "red",
+            "target": "loconautics:block/boiler/firebox/{color}/body_atlas",
+            "ignore": [
+                [47, 34, 27, 30]
+            ]
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/firebox/red/body_atlas",
+            "from": "red",
+            "target": "loconautics:block/boiler/firebox/{color}/body_atlas",
+            "ignore": [
+                [47, 34, 27, 30]
+            ],
+            "colors": ["industrial"]
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/firebox/red/body_atlas",
+            "from": "red",
+            "target": "loconautics:block/boiler/firebox/{color}/body_atlas",
+            "ignore": [
+                [47, 34, 27, 30]
+            ],
+            "colors": ["andesite", "brass", "copper", "zinc"],
+            "keep": 0.0,
+            "gamma": 1.4
+        },
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/boltedcasing/red/casing", "from": "red", "target": "loconautics:block/block/boltedcasing/{color}/casing"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/boltedcasing/red/casing_connected", "from": "red", "target": "loconautics:block/block/boltedcasing/{color}/casing_connected"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/boltedcasing/red/cogwheel_side", "from": "red", "target": "loconautics:block/block/boltedcasing/{color}/cogwheel_side"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/boltedcasing/red/cogwheel_side_connected", "from": "red", "target": "loconautics:block/block/boltedcasing/{color}/cogwheel_side_connected"},
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/block/boltedcasing/red/pipe",
+            "from": "red",
+            "target": "loconautics:block/block/boltedcasing/{color}/pipe",
+            "ignore": [
+                [3, 3, 10, 10]
+            ]
+        },
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/boltedcasing/red/opening", "from": "red", "target": "loconautics:block/block/boltedcasing/{color}/opening"},
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/piston",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/piston",
+            "colors": ["brown", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ramps": {
+                "brown": [
+                    [74, 53, 42],
+                    [92, 66, 52],
+                    [111, 81, 64],
+                    [127, 92, 72],
+                    [141, 103, 82],
+                    [161, 118, 93],
+                    [168, 130, 107],
+                    [174, 142, 122],
+                    [179, 153, 137]
+                ],
+                "red": [
+                    [93, 33, 48],
+                    [112, 41, 54],
+                    [132, 50, 61],
+                    [147, 56, 67],
+                    [164, 62, 72],
+                    [184, 72, 80],
+                    [191, 89, 96],
+                    [197, 110, 114],
+                    [204, 130, 130]
+                ],
+                "orange": [
+                    [108, 61, 40],
+                    [128, 76, 45],
+                    [149, 90, 50],
+                    [165, 102, 54],
+                    [181, 113, 59],
+                    [201, 127, 65],
+                    [209, 142, 83],
+                    [216, 158, 105],
+                    [222, 174, 124]
+                ],
+                "yellow": [
+                    [114, 84, 41],
+                    [137, 105, 48],
+                    [159, 125, 56],
+                    [176, 141, 62],
+                    [194, 156, 68],
+                    [215, 176, 77],
+                    [224, 189, 96],
+                    [232, 203, 117],
+                    [239, 216, 137]
+                ],
+                "lime": [
+                    [61, 106, 41],
+                    [72, 123, 47],
+                    [84, 142, 54],
+                    [94, 156, 60],
+                    [103, 171, 65],
+                    [115, 190, 73],
+                    [129, 196, 90],
+                    [144, 201, 111],
+                    [158, 205, 129]
+                ],
+                "green": [
+                    [27, 77, 44],
+                    [32, 93, 52],
+                    [39, 111, 62],
+                    [44, 125, 69],
+                    [48, 140, 77],
+                    [55, 158, 88],
+                    [73, 164, 101],
+                    [94, 168, 116],
+                    [113, 172, 130]
+                ],
+                "cyan": [
+                    [19, 79, 84],
+                    [25, 99, 104],
+                    [32, 120, 124],
+                    [37, 137, 140],
+                    [42, 154, 156],
+                    [49, 175, 177],
+                    [69, 183, 184],
+                    [93, 190, 191],
+                    [116, 197, 197]
+                ],
+                "light_blue": [
+                    [49, 90, 102],
+                    [58, 110, 123],
+                    [68, 130, 144],
+                    [76, 146, 160],
+                    [84, 162, 177],
+                    [94, 182, 197],
+                    [111, 192, 206],
+                    [130, 201, 212],
+                    [147, 210, 219]
+                ],
+                "blue": [
+                    [46, 54, 91],
+                    [53, 66, 112],
+                    [60, 80, 133],
+                    [66, 91, 149],
+                    [72, 102, 166],
+                    [81, 116, 187],
+                    [97, 130, 195],
+                    [115, 146, 201],
+                    [132, 161, 208]
+                ],
+                "purple": [
+                    [96, 42, 108],
+                    [111, 53, 125],
+                    [127, 64, 144],
+                    [140, 72, 159],
+                    [153, 81, 175],
+                    [170, 92, 193],
+                    [179, 110, 200],
+                    [187, 130, 205],
+                    [194, 148, 211]
+                ],
+                "magenta": [
+                    [116, 57, 95],
+                    [137, 68, 113],
+                    [157, 80, 131],
+                    [173, 88, 146],
+                    [190, 97, 161],
+                    [210, 108, 179],
+                    [218, 124, 190],
+                    [224, 143, 200],
+                    [230, 160, 210]
+                ],
+                "pink": [
+                    [145, 79, 100],
+                    [163, 97, 116],
+                    [182, 115, 133],
+                    [197, 128, 146],
+                    [212, 142, 159],
+                    [231, 158, 176],
+                    [238, 174, 189],
+                    [243, 191, 202],
+                    [248, 206, 214]
+                ]
+            }
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/piston",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/piston",
+            "colors": ["white", "light_gray", "gray", "black"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ramps": {
+                "red": [
+                    [93, 33, 48],
+                    [112, 41, 54],
+                    [132, 50, 61],
+                    [147, 56, 67],
+                    [164, 62, 72],
+                    [184, 72, 80],
+                    [191, 89, 96],
+                    [197, 110, 114],
+                    [204, 130, 130]
+                ]
+            }
+        },
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/boiler/bogey/gear/red/piston", "from": "red", "target": "loconautics:block/boiler/bogey/gear/{color}/piston", "colors": ["andesite", "brass", "copper", "zinc"], "keep": 0.0, "gamma": 1.4},
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/chassis",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/chassis",
+            "colors": ["brown", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ramps": {
+                "brown": [
+                    [74, 53, 42],
+                    [92, 66, 52],
+                    [111, 81, 64],
+                    [127, 92, 72],
+                    [141, 103, 82],
+                    [161, 118, 93],
+                    [168, 130, 107],
+                    [174, 142, 122],
+                    [179, 153, 137]
+                ],
+                "red": [
+                    [93, 33, 48],
+                    [112, 41, 54],
+                    [132, 50, 61],
+                    [147, 56, 67],
+                    [164, 62, 72],
+                    [184, 72, 80],
+                    [191, 89, 96],
+                    [197, 110, 114],
+                    [204, 130, 130]
+                ],
+                "orange": [
+                    [108, 61, 40],
+                    [128, 76, 45],
+                    [149, 90, 50],
+                    [165, 102, 54],
+                    [181, 113, 59],
+                    [201, 127, 65],
+                    [209, 142, 83],
+                    [216, 158, 105],
+                    [222, 174, 124]
+                ],
+                "yellow": [
+                    [114, 84, 41],
+                    [137, 105, 48],
+                    [159, 125, 56],
+                    [176, 141, 62],
+                    [194, 156, 68],
+                    [215, 176, 77],
+                    [224, 189, 96],
+                    [232, 203, 117],
+                    [239, 216, 137]
+                ],
+                "lime": [
+                    [61, 106, 41],
+                    [72, 123, 47],
+                    [84, 142, 54],
+                    [94, 156, 60],
+                    [103, 171, 65],
+                    [115, 190, 73],
+                    [129, 196, 90],
+                    [144, 201, 111],
+                    [158, 205, 129]
+                ],
+                "green": [
+                    [27, 77, 44],
+                    [32, 93, 52],
+                    [39, 111, 62],
+                    [44, 125, 69],
+                    [48, 140, 77],
+                    [55, 158, 88],
+                    [73, 164, 101],
+                    [94, 168, 116],
+                    [113, 172, 130]
+                ],
+                "cyan": [
+                    [19, 79, 84],
+                    [25, 99, 104],
+                    [32, 120, 124],
+                    [37, 137, 140],
+                    [42, 154, 156],
+                    [49, 175, 177],
+                    [69, 183, 184],
+                    [93, 190, 191],
+                    [116, 197, 197]
+                ],
+                "light_blue": [
+                    [49, 90, 102],
+                    [58, 110, 123],
+                    [68, 130, 144],
+                    [76, 146, 160],
+                    [84, 162, 177],
+                    [94, 182, 197],
+                    [111, 192, 206],
+                    [130, 201, 212],
+                    [147, 210, 219]
+                ],
+                "blue": [
+                    [46, 54, 91],
+                    [53, 66, 112],
+                    [60, 80, 133],
+                    [66, 91, 149],
+                    [72, 102, 166],
+                    [81, 116, 187],
+                    [97, 130, 195],
+                    [115, 146, 201],
+                    [132, 161, 208]
+                ],
+                "purple": [
+                    [96, 42, 108],
+                    [111, 53, 125],
+                    [127, 64, 144],
+                    [140, 72, 159],
+                    [153, 81, 175],
+                    [170, 92, 193],
+                    [179, 110, 200],
+                    [187, 130, 205],
+                    [194, 148, 211]
+                ],
+                "magenta": [
+                    [116, 57, 95],
+                    [137, 68, 113],
+                    [157, 80, 131],
+                    [173, 88, 146],
+                    [190, 97, 161],
+                    [210, 108, 179],
+                    [218, 124, 190],
+                    [224, 143, 200],
+                    [230, 160, 210]
+                ],
+                "pink": [
+                    [145, 79, 100],
+                    [163, 97, 116],
+                    [182, 115, 133],
+                    [197, 128, 146],
+                    [212, 142, 159],
+                    [231, 158, 176],
+                    [238, 174, 189],
+                    [243, 191, 202],
+                    [248, 206, 214]
+                ]
+            }
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/chassis",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/chassis",
+            "colors": ["white", "light_gray", "gray", "black"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ramps": {
+                "red": [
+                    [93, 33, 48],
+                    [112, 41, 54],
+                    [132, 50, 61],
+                    [147, 56, 67],
+                    [164, 62, 72],
+                    [184, 72, 80],
+                    [191, 89, 96],
+                    [197, 110, 114],
+                    [204, 130, 130]
+                ]
+            }
+        },
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/boiler/bogey/gear/red/chassis", "from": "red", "target": "loconautics:block/boiler/bogey/gear/{color}/chassis", "colors": ["andesite", "brass", "copper", "zinc"], "keep": 0.0, "gamma": 1.4},
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/wheel",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/wheel",
+            "colors": ["brown", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ramps": {
+                "brown": [
+                    [74, 53, 42],
+                    [92, 66, 52],
+                    [111, 81, 64],
+                    [127, 92, 72],
+                    [141, 103, 82],
+                    [161, 118, 93],
+                    [168, 130, 107],
+                    [174, 142, 122],
+                    [179, 153, 137]
+                ],
+                "red": [
+                    [93, 33, 48],
+                    [112, 41, 54],
+                    [132, 50, 61],
+                    [147, 56, 67],
+                    [164, 62, 72],
+                    [184, 72, 80],
+                    [191, 89, 96],
+                    [197, 110, 114],
+                    [204, 130, 130]
+                ],
+                "orange": [
+                    [108, 61, 40],
+                    [128, 76, 45],
+                    [149, 90, 50],
+                    [165, 102, 54],
+                    [181, 113, 59],
+                    [201, 127, 65],
+                    [209, 142, 83],
+                    [216, 158, 105],
+                    [222, 174, 124]
+                ],
+                "yellow": [
+                    [114, 84, 41],
+                    [137, 105, 48],
+                    [159, 125, 56],
+                    [176, 141, 62],
+                    [194, 156, 68],
+                    [215, 176, 77],
+                    [224, 189, 96],
+                    [232, 203, 117],
+                    [239, 216, 137]
+                ],
+                "lime": [
+                    [61, 106, 41],
+                    [72, 123, 47],
+                    [84, 142, 54],
+                    [94, 156, 60],
+                    [103, 171, 65],
+                    [115, 190, 73],
+                    [129, 196, 90],
+                    [144, 201, 111],
+                    [158, 205, 129]
+                ],
+                "green": [
+                    [27, 77, 44],
+                    [32, 93, 52],
+                    [39, 111, 62],
+                    [44, 125, 69],
+                    [48, 140, 77],
+                    [55, 158, 88],
+                    [73, 164, 101],
+                    [94, 168, 116],
+                    [113, 172, 130]
+                ],
+                "cyan": [
+                    [19, 79, 84],
+                    [25, 99, 104],
+                    [32, 120, 124],
+                    [37, 137, 140],
+                    [42, 154, 156],
+                    [49, 175, 177],
+                    [69, 183, 184],
+                    [93, 190, 191],
+                    [116, 197, 197]
+                ],
+                "light_blue": [
+                    [49, 90, 102],
+                    [58, 110, 123],
+                    [68, 130, 144],
+                    [76, 146, 160],
+                    [84, 162, 177],
+                    [94, 182, 197],
+                    [111, 192, 206],
+                    [130, 201, 212],
+                    [147, 210, 219]
+                ],
+                "blue": [
+                    [46, 54, 91],
+                    [53, 66, 112],
+                    [60, 80, 133],
+                    [66, 91, 149],
+                    [72, 102, 166],
+                    [81, 116, 187],
+                    [97, 130, 195],
+                    [115, 146, 201],
+                    [132, 161, 208]
+                ],
+                "purple": [
+                    [96, 42, 108],
+                    [111, 53, 125],
+                    [127, 64, 144],
+                    [140, 72, 159],
+                    [153, 81, 175],
+                    [170, 92, 193],
+                    [179, 110, 200],
+                    [187, 130, 205],
+                    [194, 148, 211]
+                ],
+                "magenta": [
+                    [116, 57, 95],
+                    [137, 68, 113],
+                    [157, 80, 131],
+                    [173, 88, 146],
+                    [190, 97, 161],
+                    [210, 108, 179],
+                    [218, 124, 190],
+                    [224, 143, 200],
+                    [230, 160, 210]
+                ],
+                "pink": [
+                    [145, 79, 100],
+                    [163, 97, 116],
+                    [182, 115, 133],
+                    [197, 128, 146],
+                    [212, 142, 159],
+                    [231, 158, 176],
+                    [238, 174, 189],
+                    [243, 191, 202],
+                    [248, 206, 214]
+                ]
+            },
+            "ignore": [
+                [1, 2, 12, 13],
+                [1, 18, 10, 7],
+                [1, 25, 3, 2],
+                [8, 25, 3, 2],
+                [1, 27, 10, 2]
+            ]
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/wheel",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/wheel",
+            "colors": ["white", "light_gray", "gray", "black"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ramps": {
+                "red": [
+                    [93, 33, 48],
+                    [112, 41, 54],
+                    [132, 50, 61],
+                    [147, 56, 67],
+                    [164, 62, 72],
+                    [184, 72, 80],
+                    [191, 89, 96],
+                    [197, 110, 114],
+                    [204, 130, 130]
+                ]
+            },
+            "ignore": [
+                [1, 2, 12, 13],
+                [1, 18, 10, 7],
+                [1, 25, 3, 2],
+                [8, 25, 3, 2],
+                [1, 27, 10, 2]
+            ]
+        },
+        {
+            "type": "loconautics:palette_swap",
+            "source": "loconautics:block/boiler/bogey/gear/red/wheel",
+            "from": "red",
+            "target": "loconautics:block/boiler/bogey/gear/{color}/wheel",
+            "colors": ["andesite", "brass", "copper", "zinc"],
+            "keep": 0.0,
+            "gamma": 1.4,
+            "ignore": [
+                [1, 2, 12, 13],
+                [1, 18, 10, 7],
+                [1, 25, 3, 2],
+                [8, 25, 3, 2],
+                [1, 27, 10, 2]
+            ]
+        },
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/plain", "from": "red", "target": "loconautics:block/block/grate/{color}/plain"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/plain", "from": "red", "target": "loconautics:block/block/grate/{color}/plain", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/brace", "from": "red", "target": "loconautics:block/block/grate/{color}/brace"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/brace", "from": "red", "target": "loconautics:block/block/grate/{color}/brace", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/net", "from": "red", "target": "loconautics:block/block/grate/{color}/net"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/net", "from": "red", "target": "loconautics:block/block/grate/{color}/net", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/mesh", "from": "red", "target": "loconautics:block/block/grate/{color}/mesh"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/mesh", "from": "red", "target": "loconautics:block/block/grate/{color}/mesh", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/frame", "from": "red", "target": "loconautics:block/block/grate/{color}/frame"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/frame", "from": "red", "target": "loconautics:block/block/grate/{color}/frame", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/scaffold", "from": "red", "target": "loconautics:block/block/grate/{color}/scaffold"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/scaffold", "from": "red", "target": "loconautics:block/block/grate/{color}/scaffold", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/lattice", "from": "red", "target": "loconautics:block/block/grate/{color}/lattice"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/lattice", "from": "red", "target": "loconautics:block/block/grate/{color}/lattice", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/grille", "from": "red", "target": "loconautics:block/block/grate/{color}/grille"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/block/grate/red/grille", "from": "red", "target": "loconautics:block/block/grate/{color}/grille", "colors": ["industrial"]},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/diamond/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/diamond/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/diamond/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/diamond/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/diamond/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/diamond/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/diamond/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/diamond/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/balloon/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/balloon/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/balloon/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/balloon/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/balloon/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/balloon/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/balloon/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/balloon/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/bellmouth/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/bellmouth/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/bellmouth/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/bellmouth/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/bellmouth/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/bellmouth/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/bellmouth/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/bellmouth/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/kobel/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/kobel/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/kobel/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/kobel/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/kobel/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/kobel/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/kobel/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/kobel/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/giesl/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/giesl/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/giesl/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/giesl/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/giesl/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/giesl/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/giesl/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/giesl/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/raincap/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/raincap/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/raincap/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/raincap/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/raincap/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/raincap/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/raincap/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/raincap/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/crown/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/crown/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/crown/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/crown/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/crown/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/crown/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/crown/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/crown/{color}_copper", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/segments/template", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/segments/{color}", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/segments/template_brass", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/segments/{color}_brass", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/segments/template_zinc", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/segments/{color}_zinc", "material": "stack_satin"},
+        {"type": "loconautics:palette_swap", "source": "loconautics:block/smokestack/stacks/segments/template_copper", "from": "stack_template", "target": "loconautics:block/smokestack/stacks/segments/{color}_copper", "material": "stack_satin"}
+    ]
 }

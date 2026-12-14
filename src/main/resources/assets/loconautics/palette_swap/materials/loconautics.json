@@ -1,0 +1,42 @@
+{
+  "materials": {
+    "standard": {},
+    "metal": {
+      "keep": 0.0,
+      "gamma": 1.4
+    },
+    "matte": {
+      "keep": 0.8,
+      "contrast": 0.85,
+      "sat": 0.95
+    },
+    "satin": {
+      "light": 1.85,
+      "shadow": 0.47,
+      "light_curve": 2.1,
+      "shadow_sat": 1.14,
+      "light_sat": 0.65,
+      "shade_hue": 9,
+      "light_hue": 18
+    },
+    "stack_satin": {
+      "light": 1.85,
+      "shadow": 0.47,
+      "light_curve": 2.1,
+      "shadow_sat": 1.14,
+      "light_sat": 0.65,
+      "shade_hue": 9,
+      "light_hue": 18,
+      "top_keep": 0.2
+    },
+    "metallic": {
+      "light": 2.3,
+      "shadow": 0.35,
+      "light_curve": 2.6,
+      "shadow_sat": 1.2,
+      "light_sat": 0.5,
+      "shade_hue": 12,
+      "light_hue": 25
+    }
+  }
+}

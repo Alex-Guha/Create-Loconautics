@@ -22,13 +22,15 @@ import net.neoforged.api.distmarker.OnlyIn;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 @OnlyIn(Dist.CLIENT)
 public record PaletteSwapSource(ResourceLocation source, String from, String target, List<String> colors,
-                                double keep, double sat, double gamma,
+                                Optional<Double> keep, Optional<Double> sat, Optional<Double> gamma,
+                                Optional<String> material, Map<String, String> materials,
                                 List<List<Integer>> ignore, Map<String, List<List<Integer>>> ramps,
                                 boolean steps) implements SpriteSource {
 
@@ -41,9 +43,12 @@ public record PaletteSwapSource(ResourceLocation source, String from, String tar
             Codec.STRING.flatXmap(PaletteSwapSource::checkTarget, PaletteSwapSource::checkTarget)
                     .fieldOf("target").forGetter(PaletteSwapSource::target),
             Codec.STRING.listOf().optionalFieldOf("colors", List.of()).forGetter(PaletteSwapSource::colors),
-            Codec.DOUBLE.optionalFieldOf("keep", PaletteSwap.Knobs.DEFAULT.keep()).forGetter(PaletteSwapSource::keep),
-            Codec.DOUBLE.optionalFieldOf("sat", PaletteSwap.Knobs.DEFAULT.sat()).forGetter(PaletteSwapSource::sat),
-            Codec.DOUBLE.optionalFieldOf("gamma", PaletteSwap.Knobs.DEFAULT.gamma()).forGetter(PaletteSwapSource::gamma),
+            Codec.DOUBLE.optionalFieldOf("keep").forGetter(PaletteSwapSource::keep),
+            Codec.DOUBLE.optionalFieldOf("sat").forGetter(PaletteSwapSource::sat),
+            Codec.DOUBLE.optionalFieldOf("gamma").forGetter(PaletteSwapSource::gamma),
+            Codec.STRING.optionalFieldOf("material").forGetter(PaletteSwapSource::material),
+            Codec.unboundedMap(Codec.STRING, Codec.STRING)
+                    .optionalFieldOf("materials", Map.of()).forGetter(PaletteSwapSource::materials),
             Codec.INT.listOf().listOf().optionalFieldOf("ignore", List.of()).forGetter(PaletteSwapSource::ignore),
             Codec.unboundedMap(Codec.STRING, Codec.INT.listOf().listOf())
                     .optionalFieldOf("ramps", Map.of()).forGetter(PaletteSwapSource::ramps),
@@ -75,31 +80,66 @@ public record PaletteSwapSource(ResourceLocation source, String from, String tar
             LoconauticsConstants.LOGGER.warn("[PaletteSwap] source texture {} is animated, nothing swapped", source);
             return;
         }
-        PaletteColors palette = PaletteColors.load(manager);
-        PaletteColors.Color origin = ownRamp(palette.get(from));
-        if (origin == null) {
+        PaletteData data = PaletteData.get(manager);
+        int[][] fromRamp = ownRamp(from, data.templates().get(from), data.colors().get(from));
+        if (fromRamp == null) {
             LoconauticsConstants.LOGGER.warn("[PaletteSwap] no color named {} to swap from, {} skipped", from, source);
             return;
         }
-        PaletteSwap.Knobs knobs = new PaletteSwap.Knobs(keep, sat, gamma);
-        for (PaletteColors.Color picked : palette.pick(colors)) {
-            if (picked.name().equals(from)) {
+        for (String color : data.expand(colors.isEmpty() ? List.of("#dyes") : colors)) {
+            int[][] toRamp = ownRamp(color, null, data.colors().get(color));
+            if (toRamp == null) {
+                LoconauticsConstants.LOGGER.warn("[PaletteSwap] no color named {}, skipped", color);
                 continue;
             }
-            PaletteColors.Color color = ownRamp(picked);
-            ResourceLocation id = ResourceLocation.parse(target.replace(COLOR_TOKEN, color.name()));
-            output.add(id, loader -> swapped(resource.get(), origin, color, knobs, ignore, steps, id));
+            String name = materialName(data, color);
+            PaletteMaterial base = name == null ? PaletteMaterial.STANDARD : materialFor(data, name);
+            ResourceLocation id = ResourceLocation.parse(target.replace(COLOR_TOKEN, color));
+            if (color.equals(from)) {
+                if (Arrays.deepEquals(toRamp, fromRamp) && base.equals(PaletteMaterial.STANDARD)) {
+                    continue;
+                }
+            } else if (manager.getResource(TEXTURES.idToFile(id)).isPresent()) {
+                continue;
+            }
+            PaletteMaterial look = base.withKnobs(keep.orElse(base.keep()), sat.orElse(base.sat()),
+                    gamma.orElse(base.gamma()));
+            output.add(id, loader -> swapped(resource.get(), fromRamp, toRamp, look, ignore, steps, id));
         }
     }
 
-    private PaletteColors.Color ownRamp(PaletteColors.Color color) {
-        List<List<Integer>> own = color == null ? null : ramps.get(color.name());
-        if (own == null) {
-            return color;
+    private String materialName(PaletteData data, String color) {
+        String name = null;
+        for (Map.Entry<String, String> own : materials.entrySet()) {
+            if (own.getKey().startsWith("#") && data.expand(List.of(own.getKey())).contains(color)) {
+                name = own.getValue();
+            }
         }
-        int[][] ramp = own.stream().map(shade -> shade.stream().mapToInt(Integer::intValue).toArray())
-                .toArray(int[][]::new);
-        return new PaletteColors.Color(color.name(), ramp);
+        if (materials.containsKey(color)) {
+            name = materials.get(color);
+        }
+        return name != null ? name : material.orElse(data.assigned().get(color));
+    }
+
+    private static PaletteMaterial materialFor(PaletteData data, String name) {
+        PaletteMaterial found = data.materials().get(name);
+        if (found == null) {
+            LoconauticsConstants.LOGGER.warn("[PaletteSwap] no material named {}, using standard", name);
+            return PaletteMaterial.STANDARD;
+        }
+        return found;
+    }
+
+    private int[][] ownRamp(String name, int[][] template, PaletteColors.Color color) {
+        List<List<Integer>> own = ramps.get(name);
+        if (own != null) {
+            return own.stream().map(shade -> shade.stream().mapToInt(Integer::intValue).toArray())
+                    .toArray(int[][]::new);
+        }
+        if (template != null) {
+            return template;
+        }
+        return color == null ? null : color.ramp();
     }
 
     @Override
@@ -115,11 +155,11 @@ public record PaletteSwapSource(ResourceLocation source, String from, String tar
         }
     }
 
-    private static SpriteContents swapped(Resource resource, PaletteColors.Color origin, PaletteColors.Color color,
-                                          PaletteSwap.Knobs knobs, List<List<Integer>> ignore, boolean steps,
+    private static SpriteContents swapped(Resource resource, int[][] origin, int[][] color,
+                                          PaletteMaterial material, List<List<Integer>> ignore, boolean steps,
                                           ResourceLocation id) {
         try (InputStream stream = resource.open(); NativeImage image = NativeImage.read(stream)) {
-            NativeImage out = PaletteSwap.recolor(image, origin.ramp(), color.ramp(), knobs, ignore, steps);
+            NativeImage out = PaletteSwap.recolor(image, origin, color, material, ignore, steps);
             return new SpriteContents(id, new FrameSize(out.getWidth(), out.getHeight()), out, ResourceMetadata.EMPTY);
         } catch (IOException e) {
             throw new IllegalStateException("could not read palette swap source for " + id, e);
