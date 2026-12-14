@@ -105,8 +105,10 @@ public class SmokestackBlock extends Block implements IWrenchable, EntityBlock, 
                     .setValue(RAISED, BoilerAttach.isHostAt(level, stepDown(pos, side.lean())));
         }
         BlockPos bottom = columnBottom(level, pos);
+        // the placed block is not in the world yet
+        boolean sunk = (bottom.equals(pos) ? state : level.getBlockState(bottom)).getValue(SUNK);
         return state.setValue(STACKED, joinsAbove(level, pos))
-                .setValue(RAISED, raisedAt(level, pos) && !state.getValue(SUNK))
+                .setValue(RAISED, raisedAt(level, pos) && !sunk)
                 .setValue(BoilerAttach.LIFTED, BoilerAttach.liftedOn(level, bottom, Direction.DOWN));
     }
 
