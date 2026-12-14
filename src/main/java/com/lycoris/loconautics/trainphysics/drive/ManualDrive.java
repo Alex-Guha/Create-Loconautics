@@ -113,6 +113,9 @@ public final class ManualDrive {
                         String.format("%.4f", car.speed()), String.format("%.4f", controller.cruiseSpeed()));
             }
             if (input == 0) {
+                if (!engineTurning) {
+                    return 0.0;
+                }
                 double cruise = controller.cruiseSpeed() * flip;
                 return onCurve ? Math.copySign(Math.min(Math.abs(cruise), curveTop(gearedTop)), cruise) : cruise;
             }

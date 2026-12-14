@@ -37,6 +37,7 @@
 - Trains stored with retrieve can be placed after a restart.
 - Industrial iron rods can be crafted with experimental features off.
 - Boiler bogeys, red headlights and the red small engine drop when mined.
+- A locked throttle lets the train stop once the engine loses power.
 - Derailed trains spin their wheels on key presses, burning boiler steam.
 - Derailed trains keep sliding on ice when you hold forward.
 - Derailed wheel sparks and sounds start when the wheels touch ground.
