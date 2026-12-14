@@ -5,6 +5,8 @@ import com.simibubi.create.content.trains.graph.TrackGraph;
 import com.simibubi.create.content.trains.graph.TrackGraphLocation;
 import com.simibubi.create.content.trains.graph.TrackNode;
 import com.simibubi.create.content.trains.graph.TrackNodeLocation;
+import com.lycoris.loconautics.compat.Mods;
+import com.lycoris.loconautics.compat.iprevamped.ImmersivePortalsFrame;
 import net.createmod.catnip.data.Couple;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -13,13 +15,42 @@ import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
 public record PortalFrame(ResourceKey<Level> nearDim, ResourceKey<Level> farDim, TrackNodeLocation nearLoc,
-                          TrackNodeLocation farLoc, Vec3 nearPoint, Vec3 farPoint, Vec3 inward, double yaw) {
+                          TrackNodeLocation farLoc, Vec3 nearPoint, Vec3 farPoint, Vec3 inward, double yaw,
+                          @Nullable Live live) {
 
     private static final double ZERO_LENGTH = 1.0e-6;
+
+    // the map of a portal mod that knows the portal itself: one that moves or turns with a ship, or is tilted, where a
+    // fixed shift and yaw between the two track nodes is wrong. positions are world positions, as the rails hand them
+    // over, while a node on a ship lies in its plot. a null answer falls back to the fixed one
+    public interface Live {
+        @Nullable
+        Vec3 nearWorld();
+
+        @Nullable
+        Vec3 farWorld();
+
+        @Nullable
+        Vector3d toFar(Vector3dc near);
+
+        @Nullable
+        Vector3d toNear(Vector3dc far);
+
+        @Nullable
+        Quaterniond rotation();
+
+        Live inverted();
+    }
+
+    public PortalFrame(ResourceKey<Level> nearDim, ResourceKey<Level> farDim, TrackNodeLocation nearLoc,
+                       TrackNodeLocation farLoc, Vec3 nearPoint, Vec3 farPoint, Vec3 inward, double yaw) {
+        this(nearDim, farDim, nearLoc, farLoc, nearPoint, farPoint, inward, yaw, null);
+    }
 
     public static PortalFrame of(TrackGraph graph, Couple<TrackNodeLocation> crossing, ResourceKey<Level> home) {
         if (graph == null || crossing == null || home == null || crossing.getFirst() == null
@@ -40,8 +71,16 @@ public record PortalFrame(ResourceKey<Level> nearDim, ResourceKey<Level> farDim,
         }
         Vec3 inward = away.reverse();
         double yaw = heading(out) - heading(inward);
-        return new PortalFrame(near.dimension, far.dimension, near, far, near.getLocation(), far.getLocation(),
-                inward, yaw);
+        PortalFrame frame = new PortalFrame(near.dimension, far.dimension, near, far, near.getLocation(),
+                far.getLocation(), inward, yaw);
+        if (Mods.IMMERSIVE_PORTALS_REVAMPED.isLoaded()) {
+            Live live = ImmersivePortalsFrame.of(frame);
+            if (live != null) {
+                frame = new PortalFrame(frame.nearDim, frame.farDim, frame.nearLoc, frame.farLoc, frame.nearPoint,
+                        frame.farPoint, frame.inward, frame.yaw, live);
+            }
+        }
+        return frame;
     }
 
     private static Vec3 awayFrom(TrackGraph graph, TrackNodeLocation loc) {
@@ -91,7 +130,7 @@ public record PortalFrame(ResourceKey<Level> nearDim, ResourceKey<Level> farDim,
 
     public PortalFrame inverted() {
         return new PortalFrame(farDim, nearDim, farLoc, nearLoc, farPoint, nearPoint, dirToFar(inward).reverse(),
-                -yaw);
+                -yaw, live == null ? null : live.inverted());
     }
 
     public boolean isPortal(Couple<TrackNodeLocation> crossing) {
@@ -108,8 +147,20 @@ public record PortalFrame(ResourceKey<Level> nearDim, ResourceKey<Level> farDim,
                 || nearLoc.equals(other.farLoc) && farLoc.equals(other.nearLoc));
     }
 
+    // the track faces in world space, through the ships they lie on now
+    public Vec3 nearWorld() {
+        Vec3 v = live == null ? null : live.nearWorld();
+        return v != null ? v : nearPoint;
+    }
+
+    public Vec3 farWorld() {
+        Vec3 v = live == null ? null : live.farWorld();
+        return v != null ? v : farPoint;
+    }
+
     public Quaterniond rotation() {
-        return new Quaterniond().rotateY(yaw);
+        Quaterniond turn = live == null ? null : live.rotation();
+        return turn != null ? turn : new Quaterniond().rotateY(yaw);
     }
 
     public Vec3 toFar(Vec3 near) {
@@ -123,11 +174,19 @@ public record PortalFrame(ResourceKey<Level> nearDim, ResourceKey<Level> farDim,
     }
 
     public Vector3d toFar(Vector3dc near) {
+        Vector3d mapped = live == null ? null : live.toFar(near);
+        if (mapped != null) {
+            return mapped;
+        }
         Vector3d offset = new Vector3d(near).sub(nearPoint.x, nearPoint.y, nearPoint.z);
         return rotation().transform(offset).add(farPoint.x, farPoint.y, farPoint.z);
     }
 
     public Vector3d toNear(Vector3dc far) {
+        Vector3d mapped = live == null ? null : live.toNear(far);
+        if (mapped != null) {
+            return mapped;
+        }
         Vector3d offset = new Vector3d(far).sub(farPoint.x, farPoint.y, farPoint.z);
         return rotation().conjugate().transform(offset).add(nearPoint.x, nearPoint.y, nearPoint.z);
     }
