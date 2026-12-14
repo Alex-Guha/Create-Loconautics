@@ -49,7 +49,7 @@ public final class ImmersivePortalsCrossing implements IPShipCrossingAPI.Listene
             STRAY_WHEELS.add(id);
             return;
         }
-        TrainTeleporter.beforeExternalMove(external, move.ship());
+        TrainTeleporter.beforeExternalMove(external, move.ship(), move::mapPoint);
     }
 
     @Override

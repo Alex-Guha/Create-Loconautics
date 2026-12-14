@@ -22,6 +22,7 @@ import com.lycoris.loconautics.trainphysics.spawn.SubLevelSplitWatcher;
 import com.lycoris.loconautics.trainphysics.state.SableTrainPersistence;
 import com.lycoris.loconautics.trainphysics.state.SableTrainRegistry;
 import com.lycoris.loconautics.trainphysics.wheels.GhostWheelBodies;
+import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.graph.TrackGraphLocation;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -43,6 +44,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 
 public final class TrainTeleporter {
 
@@ -178,6 +180,7 @@ public final class TrainTeleporter {
         private final Map<UUID, SableTrain> cars = new HashMap<>();
         private final Map<UUID, Map<BlockPos, UUID>> drivers = new HashMap<>();
         private final Map<UUID, TeleportStrands.Shift> restored = new HashMap<>();
+        private final Map<RailCarriage, Double> gaps = new java.util.IdentityHashMap<>();
 
         private ExternalMove(ServerLevel source, Set<UUID> moving, TeleportStrands.Carry strands) {
             this.source = source;
@@ -203,11 +206,24 @@ public final class TrainTeleporter {
         return new ExternalMove(source, Set.copyOf(moving), strands);
     }
 
-    // just before one body goes, while it is still live in the source level
-    public static void beforeExternalMove(ExternalMove move, ServerSubLevel sub) {
+    // just before one body goes, while it is still live in the source level; carry maps a world position of the
+    // source level to where the move puts it
+    public static void beforeExternalMove(ExternalMove move, ServerSubLevel sub, UnaryOperator<Vec3> carry) {
         SableTrain train = SableTrainRegistry.bySubLevel(sub.getUniqueId());
         if (train == null) {
             return;
+        }
+        // a portal's own map puts the far track face further on than create's zero length step between the two faces
+        // (the portal blocks between them), so the rails would pull the landed car on by that much
+        for (RailCarriage rail : rails(train)) {
+            PortalFrame frame = rail.portal();
+            if (frame != null && frame.nearPoint() != null && frame.farPoint() != null) {
+                // the faces in world space, the far one where it is after the move (a face on a ship moves with it)
+                double gap = frame.farWorld().distanceTo(carry.apply(frame.nearWorld()));
+                if (gap > GAP_EPSILON && gap < MAX_GAP) {
+                    move.gaps.put(rail, gap);
+                }
+            }
         }
         move.cars.put(sub.getUniqueId(), train);
         move.drivers.put(sub.getUniqueId(), drivers(sub));
@@ -244,6 +260,10 @@ public final class TrainTeleporter {
                 train.setLevel(dest);
                 land(train, body, move.moving, shifts.get(id), drivers, CartEvent.HANDED_OVER, message -> {});
                 for (RailCarriage rail : rails(train)) {
+                    Double gap = move.gaps.get(rail);
+                    if (gap != null) {
+                        retreat(rail, gap);
+                    }
                     if (rail.portal() != null) {
                         rail.setPortal(rail.portal().inverted());
                     }
@@ -264,6 +284,37 @@ public final class TrainTeleporter {
         for (UUID id : move.moving) {
             SableTeleportation.clearInFlight(id);
         }
+    }
+
+    private static final double GAP_EPSILON = 1.0e-3;
+    private static final double MAX_GAP = 4.0;
+
+    // moves the rail points back by the gap, towards the portal they came out of, so they sit under the car where the
+    // portal mod put it instead of a gap ahead of it
+    private static void retreat(RailCarriage rail, double gap) {
+        TravellingPoint seed = rail.seedPoint();
+        PortalFrame frame = rail.portal();
+        if (seed == null || frame == null) {
+            return;
+        }
+        TravellingPoint one = travelled(rail, seed, gap);
+        TravellingPoint other = travelled(rail, seed, -gap);
+        Vec3 a = one.edge == null ? null : one.getPosition(rail.graph());
+        Vec3 b = other.edge == null ? null : other.getPosition(rail.graph());
+        if (a == null && b == null) {
+            return;
+        }
+        TravellingPoint back = b == null || a != null && a.distanceToSqr(frame.farPoint()) < b.distanceToSqr(frame.farPoint())
+                ? one : other;
+        rail.recenterOn(back, rail.graph());
+    }
+
+    private static TravellingPoint travelled(RailCarriage rail, TravellingPoint seed, double distance) {
+        TravellingPoint point = new TravellingPoint(seed.node1, seed.node2, seed.edge, seed.position, seed.upsideDown);
+        // never back through the portal
+        point.travel(rail.graph(), distance, point.steer(TravellingPoint.SteerDirection.NONE, rail.upNormal()),
+                point.ignoreEdgePoints(), point.ignoreTurns(), crossing -> true);
+        return point;
     }
 
     private static List<RailCarriage> rails(SableTrain train) {
