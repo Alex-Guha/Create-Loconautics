@@ -3,6 +3,7 @@ package com.lycoris.loconautics.trainphysics.portal;
 import com.lycoris.loconautics.LoconauticsConstants;
 import com.lycoris.loconautics.common.advancement.TrainAdvancements;
 import com.lycoris.loconautics.common.sable.SableTeleportation;
+import com.lycoris.loconautics.compat.Mods;
 import com.lycoris.loconautics.trainphysics.SableTrain;
 import com.lycoris.loconautics.trainphysics.TrainConsist;
 import com.lycoris.loconautics.trainphysics.TrainLength;
@@ -152,6 +153,10 @@ public final class TrainPortalCrossing {
     public static void tick(SableTrain train) {
         SableTrain.Car car = train.car();
         if (car == null) {
+            return;
+        }
+        // immersive portals revamped carries the bodies through its portals itself, see ImmersivePortalsCrossing
+        if (Mods.IMMERSIVE_PORTALS_REVAMPED.isLoaded()) {
             return;
         }
         if (!ExperimentalConfig.portalTwins()) {

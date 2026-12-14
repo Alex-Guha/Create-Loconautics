@@ -60,6 +60,15 @@ public final class SableTeleportation {
         }
     }
 
+    // another mod moving a body through a portal itself marks it the same way, so its removal is not taken for a loss
+    public static void markInFlight(UUID subLevelId) {
+        IN_FLIGHT.add(subLevelId);
+    }
+
+    public static void clearInFlight(UUID subLevelId) {
+        IN_FLIGHT.remove(subLevelId);
+    }
+
     public static boolean isInFlight(UUID subLevelId) {
         return IN_FLIGHT.contains(subLevelId);
     }

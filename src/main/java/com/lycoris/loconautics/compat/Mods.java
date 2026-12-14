@@ -10,6 +10,7 @@ public enum Mods {
     CREATE_RAILWAYS_NAVIGATOR("createrailwaysnavigator"),
     CURIOS("curios"),
     HULLSTEEL("hullsteel"),
+    IMMERSIVE_PORTALS_REVAMPED("immersive_portals_revamped"),
     IRIS("iris"),
     OFFROAD("offroad"),
     RAILWAYS("railways");

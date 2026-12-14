@@ -169,6 +169,103 @@ public final class TrainTeleporter {
         return result;
     }
 
+    // a move of bodies that another mod does itself, a portal mod carrying them through its portals: the steps of run
+    // before and after the move, with that mod's plot shifts
+    public static final class ExternalMove {
+        private final ServerLevel source;
+        private final Set<UUID> moving;
+        private final TeleportStrands.Carry strands;
+        private final Map<UUID, SableTrain> cars = new HashMap<>();
+        private final Map<UUID, Map<BlockPos, UUID>> drivers = new HashMap<>();
+        private final Map<UUID, TeleportStrands.Shift> restored = new HashMap<>();
+
+        private ExternalMove(ServerLevel source, Set<UUID> moving, TeleportStrands.Carry strands) {
+            this.source = source;
+            this.moving = moving;
+            this.strands = strands;
+        }
+
+        public Set<UUID> moving() {
+            return moving;
+        }
+    }
+
+    // once per move, before the first body goes: every body moving is in flight, so its removal is no loss
+    public static ExternalMove beginExternalMove(ServerLevel source, ServerLevel dest, Set<UUID> moving) {
+        SubLevelSplitWatcher.ensureObserver(dest);
+        for (UUID id : moving) {
+            SableTeleportation.markInFlight(id);
+        }
+        TeleportStrands.Carry strands = TeleportStrands.captureForExternalMove(source, moving);
+        LoconauticsConstants.TRACE.info("[teleport] external move of {} bodies from {} to {}, strands carried={} cut={}",
+                moving.size(), source.dimension().location(), dest.dimension().location(), strands.carried(),
+                strands.cut());
+        return new ExternalMove(source, Set.copyOf(moving), strands);
+    }
+
+    // just before one body goes, while it is still live in the source level
+    public static void beforeExternalMove(ExternalMove move, ServerSubLevel sub) {
+        SableTrain train = SableTrainRegistry.bySubLevel(sub.getUniqueId());
+        if (train == null) {
+            return;
+        }
+        move.cars.put(sub.getUniqueId(), train);
+        move.drivers.put(sub.getUniqueId(), drivers(sub));
+        CartLifecycle.beforeTeleport(train);
+        releaseContacts(sub);
+    }
+
+    // a body whose load failed is back in the source level, on a plot shifted by plotShift
+    public static void externalMoveFailed(ExternalMove move, UUID subLevelId, BlockPos plotShift) {
+        move.restored.put(subLevelId, new TeleportStrands.Shift(plotShift.getX(), plotShift.getZ()));
+    }
+
+    // once every body has moved or failed: the arrived ones with their plot shifts, the others stayed home
+    public static void finishExternalMove(ExternalMove move, ServerLevel dest, Map<UUID, BlockPos> arrived) {
+        Map<UUID, TeleportStrands.Shift> shifts = new HashMap<>(move.restored);
+        Map<UUID, ServerLevel> where = new HashMap<>();
+        arrived.forEach((id, shift) -> {
+            shifts.put(id, new TeleportStrands.Shift(shift.getX(), shift.getZ()));
+            where.put(id, dest);
+        });
+        List<Landing> landed = new ArrayList<>();
+        List<Landing> home = new ArrayList<>();
+        for (Map.Entry<UUID, SableTrain> entry : move.cars.entrySet()) {
+            UUID id = entry.getKey();
+            SableTrain train = entry.getValue();
+            boolean there = arrived.containsKey(id);
+            ServerSubLevel body = SubLevelData.resolve(there ? dest : move.source, id);
+            if (body == null) {
+                LoconauticsConstants.LOGGER.error("[teleport] car {} has no body after an external move", id);
+                continue;
+            }
+            Map<BlockPos, UUID> drivers = move.drivers.getOrDefault(id, Map.of());
+            if (there) {
+                train.setLevel(dest);
+                land(train, body, move.moving, shifts.get(id), drivers, CartEvent.HANDED_OVER, message -> {});
+                for (RailCarriage rail : rails(train)) {
+                    if (rail.portal() != null) {
+                        rail.setPortal(rail.portal().inverted());
+                    }
+                }
+                landed.add(new Landing(train, body, null, null, null, 1.0));
+            } else {
+                GhostWheelBodies.rebuild(train);
+                land(train, body, move.moving, shifts.getOrDefault(id, NO_SHIFT), drivers, CartEvent.RELOCATED,
+                        message -> {});
+                home.add(new Landing(train, body, null, null, null, 1.0));
+            }
+        }
+        followPartnerPlots(landed, dest, shifts);
+        followPartnerPlots(home, move.source, shifts);
+        holdCoupledContacts(landed, dest);
+        holdCoupledContacts(home, move.source);
+        TeleportStrands.restore(move.strands, where, move.source, shifts);
+        for (UUID id : move.moving) {
+            SableTeleportation.clearInFlight(id);
+        }
+    }
+
     private static List<RailCarriage> rails(SableTrain train) {
         List<RailCarriage> rails = new ArrayList<>();
         if (train.car().carriage() != null) {

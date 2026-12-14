@@ -113,7 +113,17 @@ public final class TeleportStrands {
         captureRopes(level, moving, carry);
         captureCables(level, moving, carry);
         captureScrews(level, moving, carry);
-        captureHoses(level, moving, carry);
+        captureHoses(level, moving, carry, false);
+        return carry;
+    }
+
+    // for bodies another mod moves through its portals: it carries simulated's ropes itself, and a hose whose nozzle
+    // stays in the world is on the other side of the portal from its winch, so it is cut as a cable would be
+    public static Carry captureForExternalMove(ServerLevel level, Set<UUID> moving) {
+        Carry carry = new Carry();
+        captureCables(level, moving, carry);
+        captureScrews(level, moving, carry);
+        captureHoses(level, moving, carry, true);
         return carry;
     }
 
@@ -238,7 +248,7 @@ public final class TeleportStrands {
         }
     }
 
-    private static void captureHoses(ServerLevel level, Set<UUID> moving, Carry carry) {
+    private static void captureHoses(ServerLevel level, Set<UUID> moving, Carry carry, boolean cutWorldNozzles) {
         HoseStrandManager strands = HoseStrandManager.get(level);
         HoseRopeManager ropes = HoseRopeManager.get(level);
         SubLevelPhysicsSystem system = SubLevelPhysicsSystem.get(level);
@@ -254,7 +264,7 @@ public final class TeleportStrands {
             if (!winchMoves && !nozzleMoves) {
                 continue;
             }
-            if (!winchMoves || strand.nozzleLocalPos != null && !nozzleMoves) {
+            if (!winchMoves || (strand.nozzleLocalPos != null || cutWorldNozzles) && !nozzleMoves) {
                 if (StrandEndpoints.blockEntity(level, container, winchId, strand.winchPos) instanceof HoseWinchBlockEntity winch) {
                     winch.onWinchBroken();
                 }

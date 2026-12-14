@@ -5,6 +5,7 @@ import com.lycoris.loconautics.common.track.TrackProfile;
 import com.lycoris.loconautics.compat.railways.RailwaysSwitches;
 import com.lycoris.loconautics.foundation.debug.SteerTrace;
 import com.lycoris.loconautics.config.ExperimentalConfig;
+import com.lycoris.loconautics.compat.Mods;
 import com.lycoris.loconautics.trainphysics.portal.PortalFrame;
 import com.simibubi.create.content.trains.entity.TravellingPoint;
 import com.simibubi.create.content.trains.entity.TravellingPoint.IPortalListener;
@@ -322,7 +323,8 @@ public final class RailCarriage {
             if (RailSeams.crossable(crossing)) {
                 return false;
             }
-            if (!ExperimentalConfig.portalTwins()) {
+            // with immersive portals revamped the points go on through, as with twins, and it carries the body
+            if (!ExperimentalConfig.portalTwins() && !Mods.IMMERSIVE_PORTALS_REVAMPED.isLoaded()) {
                 pendingPortal = crossing;
                 return true;
             }

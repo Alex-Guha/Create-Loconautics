@@ -34,6 +34,7 @@ import com.lycoris.loconautics.content.boiler.BoilerTags;
 import com.lycoris.loconautics.content.boiler.FuelGrades;
 import com.lycoris.loconautics.content.boiler.bogey.BogeyPieces;
 import com.lycoris.loconautics.compat.offroad.OffroadTires;
+import com.lycoris.loconautics.compat.iprevamped.ImmersivePortalsCrossing;
 import com.lycoris.loconautics.content.boiler.bogey.BoilerBogeyStyles;
 import com.lycoris.loconautics.content.boiler.slant.SlantPlacement;
 import com.lycoris.loconautics.content.buffer.BufferBlocks;
@@ -243,6 +244,9 @@ public final class Loconautics {
         }
         if (Mods.RAILWAYS.isLoaded()) {
             event.enqueueWork(RailwaysGauges::mapStyles);
+        }
+        if (Mods.IMMERSIVE_PORTALS_REVAMPED.isLoaded()) {
+            ImmersivePortalsCrossing.register();
         }
         ForceTrace.register();
         CartLifecycle.register(
