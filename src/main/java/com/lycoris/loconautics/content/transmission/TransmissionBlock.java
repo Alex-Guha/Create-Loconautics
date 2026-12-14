@@ -110,12 +110,28 @@ public class TransmissionBlock extends AbstractEncasedShaftBlock
             Block.box(1, 2, 1, 15, 9, 15),
             Block.box(0, 0, 0, 16, 2, 16));
 
+    private static final VoxelShape Z_SHAPE_TURNED = Shapes.or(
+            Block.box(0, 0, 0, 16, 16, 7),
+            Block.box(1, 1, 7, 15, 15, 14),
+            Block.box(0, 0, 14, 16, 16, 16));
+
+    private static final VoxelShape X_SHAPE_TURNED = Shapes.or(
+            Block.box(9, 0, 0, 16, 16, 16),
+            Block.box(2, 1, 1, 9, 15, 15),
+            Block.box(0, 0, 0, 2, 16, 16));
+
+    private static final VoxelShape Y_SHAPE_TURNED = Shapes.or(
+            Block.box(0, 0, 0, 16, 7, 16),
+            Block.box(1, 7, 1, 15, 14, 15),
+            Block.box(0, 14, 0, 16, 16, 16));
+
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        boolean turned = state.getValue(PLUS_SIDE);
         return switch (state.getValue(BlockStateProperties.AXIS)) {
-            case X -> X_SHAPE;
-            case Y -> Y_SHAPE;
-            case Z -> Z_SHAPE;
+            case X -> turned ? X_SHAPE_TURNED : X_SHAPE;
+            case Y -> turned ? Y_SHAPE_TURNED : Y_SHAPE;
+            case Z -> turned ? Z_SHAPE_TURNED : Z_SHAPE;
         };
     }
 

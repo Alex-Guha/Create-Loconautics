@@ -40,6 +40,7 @@
 - A locked throttle lets the train stop once the engine loses power.
 - Knuckles and buffers stay on when a Create train is disassembled.
 - Smokestacks built on a sunk one no longer float.
+- Wrenching a Transmission on a shaft side turns its model around.
 - Derailed trains spin their wheels on key presses, burning boiler steam.
 - Derailed trains keep sliding on ice when you hold forward.
 - Derailed wheel sparks and sounds start when the wheels touch ground.
