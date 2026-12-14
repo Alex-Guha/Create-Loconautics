@@ -4,6 +4,8 @@ import com.lycoris.loconautics.registry.LoconauticsRegistries;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
@@ -103,9 +105,35 @@ public final class RelocatorItemData {
         List<CompoundTag> out = new ArrayList<>();
         ListTag list = tag.getList(KEY_STRUCTURES, Tag.TAG_COMPOUND);
         for (int i = 0; i < list.size(); i++) {
-            out.add(list.getCompound(i));
+            CompoundTag structure = list.getCompound(i);
+            restoreIntLists(structure);
+            out.add(structure);
         }
         return out;
+    }
+
+    // saving the item turns int lists into int arrays
+    private static void restoreIntLists(CompoundTag structure) {
+        restoreIntList(structure, "size");
+        ListTag blocks = structure.getList("blocks", Tag.TAG_COMPOUND);
+        for (int i = 0; i < blocks.size(); i++) {
+            restoreIntList(blocks.getCompound(i), "pos");
+        }
+        ListTag entities = structure.getList("entities", Tag.TAG_COMPOUND);
+        for (int i = 0; i < entities.size(); i++) {
+            restoreIntList(entities.getCompound(i), "blockPos");
+        }
+    }
+
+    private static void restoreIntList(CompoundTag tag, String key) {
+        if (!(tag.get(key) instanceof IntArrayTag array)) {
+            return;
+        }
+        ListTag list = new ListTag();
+        for (int value : array.getAsIntArray()) {
+            list.add(IntTag.valueOf(value));
+        }
+        tag.put(key, list);
     }
 
     public static double span(CompoundTag tag) {

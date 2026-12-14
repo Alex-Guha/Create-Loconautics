@@ -34,6 +34,7 @@
 - Bound panel parts keep their blocks when a train is assembled.
 - Long trains stop losing cars when the world loads them back.
 - A Transmission fed at odd speeds no longer crashes the game.
+- Trains stored with retrieve can be placed after a restart.
 - Derailed trains spin their wheels on key presses, burning boiler steam.
 - Derailed trains keep sliding on ice when you hold forward.
 - Derailed wheel sparks and sounds start when the wheels touch ground.
