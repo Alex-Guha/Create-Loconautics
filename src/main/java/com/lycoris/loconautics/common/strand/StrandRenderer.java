@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -49,6 +50,12 @@ public final class StrandRenderer {
     private StrandRenderer() {
     }
 
+    @Nullable
+    public static ResourceKey<Level> currentDimension() {
+        Level level = Minecraft.getInstance().level;
+        return level == null ? null : level.dimension();
+    }
+
     public static void renderAll(PoseStack ps, MultiBufferSource buffer, Vec3 camera, float partialTick,
                                  ClientStrands strands, PartialModel middleModel, PartialModel knotModel,
                                  double groundOffset, @Nullable UUID outlined) {
@@ -74,7 +81,8 @@ public final class StrandRenderer {
                 : CachedBuffers.partialFacing(endKnotModel, AllBlocks.ROPE.getDefaultState(), Direction.NORTH);
 
         for (Map.Entry<UUID, ClientStrands.Strand> entry : strands.entries()) {
-            if (endGone(level, entry.getValue().start()) || endGone(level, entry.getValue().end())) {
+            if (!entry.getValue().in(level)
+                    || endGone(level, entry.getValue().start()) || endGone(level, entry.getValue().end())) {
                 continue;
             }
             List<RenderPoint> render = buildRenderPoints(level, partialTick, entry.getValue(), groundOffset);

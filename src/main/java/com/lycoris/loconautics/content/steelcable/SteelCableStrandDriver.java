@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.content.steelcable;
 
+import com.lycoris.loconautics.common.strand.StrandPackets;
 import com.lycoris.loconautics.LoconauticsConstants;
 import com.lycoris.loconautics.common.strand.RemovedSubLevels;
 import com.lycoris.loconautics.common.strand.RopeGeometry;
@@ -195,7 +196,7 @@ public final class SteelCableStrandDriver {
                                 SteelCableStrandManager strands, SteelCableRopeManager ropes, SteelCableStrand strand) {
         ropes.remove(SubLevelPhysicsSystem.get(level), strand.id);
         strands.remove(strand.id);
-        PacketDistributor.sendToPlayersInDimension(level,
+        StrandPackets.sendRemoval(level,
                 StrandPointsPacket.removal(strand.type.kind(), strand.id));
         detachHolder(level, container, strand.subA, strand.localA, strand.id);
         detachHolder(level, container, strand.subB, strand.localB, strand.id);

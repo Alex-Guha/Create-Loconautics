@@ -1,6 +1,8 @@
 package com.lycoris.loconautics.common.strand;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
@@ -37,6 +39,8 @@ public final class ClientStrands {
 
         private final List<Point> points = new ArrayList<>();
         private boolean stopped;
+        // the world the strand was last sent about; null when not known
+        @Nullable private ResourceKey<Level> dimension;
         @Nullable private StrandEnd start;
         @Nullable private StrandEnd end;
 
@@ -52,6 +56,11 @@ public final class ClientStrands {
 
         public List<Point> points() {
             return points;
+        }
+
+        // whether the strand belongs to the world being drawn: with a portal mod, other worlds are drawn too
+        public boolean in(@Nullable Level level) {
+            return dimension == null || level == null || dimension.equals(level.dimension());
         }
 
         public int size() {
@@ -141,11 +150,23 @@ public final class ClientStrands {
 
     public void accept(UUID id, int interpolationTick, boolean stopped, List<Vector3d> points,
                        @Nullable StrandEnd start, @Nullable StrandEnd end) {
+        accept(id, interpolationTick, stopped, points, start, end, null);
+    }
+
+    public void accept(UUID id, int interpolationTick, boolean stopped, List<Vector3d> points,
+                       @Nullable StrandEnd start, @Nullable StrandEnd end, @Nullable ResourceKey<Level> dimension) {
         if (points.isEmpty()) {
             strands.remove(id);
             return;
         }
         Strand strand = strands.computeIfAbsent(id, key -> new Strand());
+        if (dimension != null && strand.dimension != null && !dimension.equals(strand.dimension)) {
+            // the strand moved to another world: its old points mean nothing there
+            strand.points.clear();
+        }
+        if (dimension != null) {
+            strand.dimension = dimension;
+        }
         strand.stopped = stopped;
         if (start != null) {
             strand.start = start;

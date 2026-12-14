@@ -180,6 +180,9 @@ public class HoseWinchRenderer implements BlockEntityRenderer<HoseWinchBlockEnti
     private static List<Vec3> ropePoints(HoseWinchBlockEntity be, @Nullable Pose3dc ownerPose, float partialTicks) {
         UUID id = be.clientStrandId();
         ClientStrands.Strand strand = id == null ? null : StrandKind.WINCH_HOSE.clientStrands().get(id);
+        if (strand != null && !strand.in(be.getLevel())) {
+            strand = null;
+        }
         if (strand == null || strand.size() < 2) {
             return be.ponderRopePoints(partialTicks);
         }

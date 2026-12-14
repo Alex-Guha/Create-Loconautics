@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.content.hose.winch;
 
+import com.lycoris.loconautics.common.strand.StrandPackets;
 import com.lycoris.loconautics.trainphysics.portal.PortalTwins;
 import com.lycoris.loconautics.LoconauticsConstants;
 import com.lycoris.loconautics.common.strand.RopeGeometry;
@@ -807,7 +808,7 @@ public class HoseWinchBlockEntity extends GeneratingKineticBlockEntity implement
         if (ropes != null && system != null) {
             ropes.remove(system, id);
         }
-        PacketDistributor.sendToPlayersInDimension(serverLevel, StrandPointsPacket.removal(StrandKind.WINCH_HOSE, id));
+        StrandPackets.sendRemoval(serverLevel, StrandPointsPacket.removal(StrandKind.WINCH_HOSE, id));
     }
 
     @Override

@@ -68,9 +68,10 @@ public final class StrandTrackingSystem<R extends AttachedRopePhysicsObject> imp
     private void send(R rope, int interpolationTick) {
         if (rope.needsSync()) {
             rope.setNetworkingStopped(false);
-            PacketDistributor.sendToPlayersInDimension(level, new StrandPointsPacket(
-                    kindOf.apply(rope), rope.getUUID(), interpolationTick, false, RopeGeometry.copyPoints(rope.getPoints()),
-                    rope.endOf(RopeHandle.AttachmentPoint.START), rope.endOf(RopeHandle.AttachmentPoint.END)));
+            List<org.joml.Vector3d> points = RopeGeometry.copyPoints(rope.getPoints());
+            StrandPackets.send(level, new StrandPointsPacket(
+                    kindOf.apply(rope), rope.getUUID(), interpolationTick, false, points,
+                    rope.endOf(RopeHandle.AttachmentPoint.START), rope.endOf(RopeHandle.AttachmentPoint.END)), points);
             rope.justSynced();
             return;
         }
@@ -78,8 +79,9 @@ public final class StrandTrackingSystem<R extends AttachedRopePhysicsObject> imp
             return;
         }
         rope.setNetworkingStopped(true);
-        PacketDistributor.sendToPlayersInDimension(level, new StrandPointsPacket(
-                kindOf.apply(rope), rope.getUUID(), interpolationTick, true, RopeGeometry.copyPoints(rope.getPoints()),
-                rope.endOf(RopeHandle.AttachmentPoint.START), rope.endOf(RopeHandle.AttachmentPoint.END)));
+        List<org.joml.Vector3d> points = RopeGeometry.copyPoints(rope.getPoints());
+        StrandPackets.send(level, new StrandPointsPacket(
+                kindOf.apply(rope), rope.getUUID(), interpolationTick, true, points,
+                rope.endOf(RopeHandle.AttachmentPoint.START), rope.endOf(RopeHandle.AttachmentPoint.END)), points);
     }
 }

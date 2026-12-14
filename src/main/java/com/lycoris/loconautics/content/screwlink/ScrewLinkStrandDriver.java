@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.content.screwlink;
 
+import com.lycoris.loconautics.common.strand.StrandPackets;
 import com.lycoris.loconautics.common.strand.StrandEndpoints;
 import com.lycoris.loconautics.common.strand.StrandKind;
 import com.lycoris.loconautics.content.screwlink.rope.ScrewLinkRope;
@@ -148,7 +149,7 @@ public final class ScrewLinkStrandDriver {
                                ScrewLinkStrand strand) {
         ropes.remove(SubLevelPhysicsSystem.get(level), strand.id);
         strands.remove(strand.id);
-        PacketDistributor.sendToPlayersInDimension(level,
+        StrandPackets.sendRemoval(level,
                 StrandPointsPacket.removal(StrandKind.SCREW_LINK, strand.id));
     }
 }

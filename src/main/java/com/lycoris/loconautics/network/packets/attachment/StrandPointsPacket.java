@@ -3,6 +3,7 @@ package com.lycoris.loconautics.network.packets.attachment;
 import com.lycoris.loconautics.LoconauticsConstants;
 import com.lycoris.loconautics.common.strand.StrandEnd;
 import com.lycoris.loconautics.common.strand.StrandKind;
+import com.lycoris.loconautics.common.strand.StrandRenderer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -85,7 +86,9 @@ public record StrandPointsPacket(StrandKind kind, UUID strandUUID, int interpola
     }
 
     public static void handle(StrandPointsPacket packet, IPayloadContext context) {
+        // a portal mod handles a packet about another world with that world as the client's level
         context.enqueueWork(() -> packet.kind().clientStrands().accept(
-                packet.strandUUID(), packet.interpolationTick(), packet.stopped(), packet.points(), packet.start(), packet.end()));
+                packet.strandUUID(), packet.interpolationTick(), packet.stopped(), packet.points(), packet.start(), packet.end(),
+                StrandRenderer.currentDimension()));
     }
 }

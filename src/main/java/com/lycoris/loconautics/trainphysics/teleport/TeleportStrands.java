@@ -1,5 +1,6 @@
 package com.lycoris.loconautics.trainphysics.teleport;
 
+import com.lycoris.loconautics.common.strand.StrandPackets;
 import com.lycoris.loconautics.content.hose.HoseStrand;
 import com.lycoris.loconautics.content.hose.HoseStrandManager;
 import com.lycoris.loconautics.content.hose.rope.HoseRopeManager;
@@ -208,7 +209,7 @@ public final class TeleportStrands {
             }
             if (aMoves && bMoves) {
                 ropes.remove(system, strand.id);
-                PacketDistributor.sendToPlayersInDimension(level,
+                StrandPackets.sendRemoval(level,
                         StrandPointsPacket.removal(strand.type.kind(), strand.id));
                 carry.cables.add(strand);
             } else {
@@ -232,7 +233,7 @@ public final class TeleportStrands {
                 continue;
             }
             ropes.remove(system, strand.id);
-            PacketDistributor.sendToPlayersInDimension(level,
+            StrandPackets.sendRemoval(level,
                     StrandPointsPacket.removal(StrandKind.SCREW_LINK, strand.id));
             if (strand.isCoupled() && aMoves != bMoves) {
                 strand.subB = null;
@@ -272,7 +273,7 @@ public final class TeleportStrands {
                 continue;
             }
             ropes.remove(system, strand.id);
-            PacketDistributor.sendToPlayersInDimension(level, StrandPointsPacket.removal(StrandKind.HOSE_LINK, strand.id));
+            StrandPackets.sendRemoval(level, StrandPointsPacket.removal(StrandKind.HOSE_LINK, strand.id));
             carry.hoses.add(new HoseJoint(strand, winchId));
         }
     }
