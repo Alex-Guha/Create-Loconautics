@@ -305,6 +305,8 @@ public final class TeleportStrands {
             strand.nozzleLocalPos = shifted(shifts, strand.nozzleSubLevelId, strand.nozzleLocalPos);
         }
         strand.points = null;
+        // the saved dimension follows the winch, as the assembly remap does
+        strand.dimension = level.dimension();
         strands.touch();
         LoconauticsConstants.LOGGER.info("[strandcross] hose {} rebuilt in {} nozzle={}", strand.id,
                 level.dimension().location(), strand.nozzleLocalPos != null);
@@ -416,6 +418,8 @@ public final class TeleportStrands {
         strand.restLength = length;
         strand.points = null;
         strand.extensionGoal = 1.0;
+        // players are sent the cable by its dimension (StrandResync), as the assembly remap keeps it
+        strand.dimension = level.dimension();
         strands.touch();
     }
 
